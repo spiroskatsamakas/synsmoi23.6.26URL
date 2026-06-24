@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5c83b158d92e0b825567495e59a90a3f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_5c83b158d92e0b825567495e59a90a3f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5c83b158d92e0b825567495e59a90a3f = L.map(
+                "map_5c83b158d92e0b825567495e59a90a3f",
+                {
+                    center: [39.5, 22.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bfd6891f8378973f96d24faa1f4c323e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bfd6891f8378973f96d24faa1f4c323e.addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+            var marker_c00ae090f3aa73bfef137fe50c517c22 = L.marker(
+                [39.6886197, 22.3378489],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_194c096fc7b4bfdd19b470b4d6f725b6 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_b6daacbdcf0b5640d0afe92a5106c689 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OlM6Vzp3OlM6hzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiAgzpEuzqMuIM6UzpXOnc6UzqHOqc6dIMKrzpHOoc6TzpnOo86jzpHCuy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDgzMTM2Njxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd2ViLmZhY2Vib29rLmNvbS9nYWlhZnJ1aXQvP2xvY2FsZT1lbF9HUiZfcmRjPTEmX3JkciMKCs6gz4HPjM61zrTPgc6/z4IgzqfPgc6uz4PPhM6/z4IgzqTOsc+DzrnOv8+NzrvOsc+CPGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3dlYi5mYWNlYm9vay5jb20vZ2FpYWZydWl0Lz9sb2NhbGU9ZWxfR1ImX3JkYz0xJl9yZHIjIiB0YXJnZXQ9Il9ibGFuayI+T3BlbiBMaW5rPC9hPjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_194c096fc7b4bfdd19b470b4d6f725b6.setContent(i_frame_b6daacbdcf0b5640d0afe92a5106c689);
+            
+        
+
+        marker_c00ae090f3aa73bfef137fe50c517c22.bindPopup(popup_194c096fc7b4bfdd19b470b4d6f725b6)
+        ;
+
+        
+    
+    
+            marker_c00ae090f3aa73bfef137fe50c517c22.bindTooltip(
+                `<div>
+                     ΔΕΝΔΡΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_302197857315417b9b15e6b07417c637 = L.marker(
+                [39.622808, 22.4295694],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ded8c67d15b7563dd6a9773749a63182 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_546a6b4d74945be79fad0998c1b58f62 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oo86RzpzOn86lzpfOm86ZzpTOn86lIDUgzpvOkc6hzpnOo86RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gIs6YzpXOo86TzpHOm86RIiDigJMgzp8uzqAuLc6VzpjOlc6RzqM8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwNTU0NjUwPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly93d3cudGhlc2dhbGEuZ3IvP3V0bV9zb3VyY2U9Y2hhdGdwdC5jb20gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBodHRwczovL3d3dy5mYWNlYm9vay5jb20vdGhlc2dhbGEuZ3I/dXRtX3NvdXJjZT1jaGF0Z3B0LmNvbSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIM6Rzp3Ol86azpXOmTogQ29zbW9zIM6YzpXOoyDOk86RzpvOkSDOnM6/zr3Ov8+Az4HPjM+Dz4nPgM63IM6ZzprOlSAgICAgICAgICAgICAgICDOoM6hzp/Olc6UzqHOn86jOiDOns61zr3Ov8+Gz47OvSDOms6xzr3PhM+Ozr3Ouc6xz4IgKM+AzrHOu865z4zPgiDPgM+Bzr/Otc60z4HOv8+CIM6YzrHOvc6sz4POt8+CIM6SzrHOus6szrvOt8+CKSAgICAgICAgICAgIM6SzrHPg865zrrPjCDOtM65zr/Ouc66zrfPhM65zrrPjCDPg8+Ezq3Ou861z4fOv8+CIM66zrHOuSDOtc66z4DPgc+Mz4PPic+Azr/PgiDPhM6/z4UgzrXPgM61zr3OtM+Fz4TOuc66zr/PjSDPg8+Hzq7OvM6xz4TOv8+COiDOmM61z4zOtM+Jz4HOv8+CIM6azrHOvc+Ez47Ovc65zrHPgiAgICAgICAgICAgICA8YnI+PHN0cm9uZz5VUkw6PC9zdHJvbmc+IDxhIGhyZWY9Imh0dHBzOi8vd3d3LnRoZXNnYWxhLmdyCgoiIHRhcmdldD0iX2JsYW5rIj5PcGVuIExpbms8L2E+PGJyPjxzdHJvbmc+VVJMMjo8L3N0cm9uZz4gPGEgaHJlZj0iaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3RoZXNnYWxhLmdyIiB0YXJnZXQ9Il9ibGFuayI+T3BlbiBMaW5rPC9hPjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ded8c67d15b7563dd6a9773749a63182.setContent(i_frame_546a6b4d74945be79fad0998c1b58f62);
+            
+        
+
+        marker_302197857315417b9b15e6b07417c637.bindPopup(popup_ded8c67d15b7563dd6a9773749a63182)
+        ;
+
+        
+    
+    
+            marker_302197857315417b9b15e6b07417c637.bindTooltip(
+                `<div>
+                     ΣΑΜΟΥΗΛΙΔΟΥ 5 ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_123ae7e2448df3ecad3c4212335b35bf = L.marker(
+                [39.7203335, 22.5457744],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_b7d58f4228787dd5d8642dd62790c708 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_c988bcf5b80578a27d5e59ee9be536dd = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzpvOn86nzqnOoc6ZPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4g4oCczp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzqHOn86UzpHOms6Zzp3Oqc6dICYgzpLOlc6hzpnOms6fzprOqc6dIM6RLs6jLiDCq86azpHOm86fzqfOqc6hzpnOn86lwrvigJ08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTczMzcwNjI2PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gzqDPgc+MzrXOtM+Bzr/PgjogzpPOtc+Oz4HOs865zr/PgiDOo86xzq/PhM63z4IgPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_b7d58f4228787dd5d8642dd62790c708.setContent(i_frame_c988bcf5b80578a27d5e59ee9be536dd);
+            
+        
+
+        marker_123ae7e2448df3ecad3c4212335b35bf.bindPopup(popup_b7d58f4228787dd5d8642dd62790c708)
+        ;
+
+        
+    
+    
+            marker_123ae7e2448df3ecad3c4212335b35bf.bindTooltip(
+                `<div>
+                     ΚΑΛΟΧΩΡΙ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_801504bffab2b7acc47157a3a7d20ce2 = L.marker(
+                [39.9615761, 22.4206418],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_9608afec415e2d9809d1b7418dd728c3 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_dc54051b95eb57b66c29d1c311ee4516 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzqHOpc6RIM6fzpvOpc6czqDOn86lPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gwqsgzpHOk86hzp/OpM6ZzprOn86jIM6azqTOl86dzp/OpM6hzp/Ops6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6azpHOoc6lzpHOoyDOn86bzqXOnM6gzp/OpSDCuy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk3OTYzMDIzNjxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd3d3Lm9ycGFrYXJpYXMuZ3IvCgrOoM+Bz4zOtc60z4HOv8+COiDOlM65zr/Ovc+Nz4POt8+CIM6czrHOvc6vzrrOsc+CzpPOtc69zrnOus+Mz4IgzpTOuc61z4XOuM+Fzr3PhM6uz4IgLyDOlM65zrHPh861zrnPgc65z4PPhM6uz4I6IM6Zz4nOrM69zr3Ot8+CIM6azrHPgc6xzrPOus6/z43Os866zr/Pggo8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_9608afec415e2d9809d1b7418dd728c3.setContent(i_frame_dc54051b95eb57b66c29d1c311ee4516);
+            
+        
+
+        marker_801504bffab2b7acc47157a3a7d20ce2.bindPopup(popup_9608afec415e2d9809d1b7418dd728c3)
+        ;
+
+        
+    
+    
+            marker_801504bffab2b7acc47157a3a7d20ce2.bindTooltip(
+                `<div>
+                     ΚΑΡΥΑ ΟΛΥΜΠΟΥ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_deedc4c63cd513724c7d9ea1e244d934 = L.marker(
+                [39.919306, 22.5905354],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_23e46ac4d48359c1c644eb6bdf7e2edd = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_876fc48a51d4ca6bf630568b1a59d5e3 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6lzqHOk86VzqTOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gwqvOkc6TzqHOn86kzpnOms6fzqMgzqPOpc6dzpXOpM6RzpnOoc6ZzqPOnM6fzqMgzqDOpc6hzpPOlc6kzp/OpSAtIM6fzrwuzqAgwrs8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDk1MDQxNTczPGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3B5cmdldG9za2l3aS5jb20vaG9tZS8KCs6Vz4XOuM+FzrzOuc6/z4UgzpjOsc69zrHPg863z4IgIM6gz4HPjM61zrTPgc6/z4IKIiB0YXJnZXQ9Il9ibGFuayI+T3BlbiBMaW5rPC9hPjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_23e46ac4d48359c1c644eb6bdf7e2edd.setContent(i_frame_876fc48a51d4ca6bf630568b1a59d5e3);
+            
+        
+
+        marker_deedc4c63cd513724c7d9ea1e244d934.bindPopup(popup_23e46ac4d48359c1c644eb6bdf7e2edd)
+        ;
+
+        
+    
+    
+            marker_deedc4c63cd513724c7d9ea1e244d934.bindTooltip(
+                `<div>
+                     ΠΥΡΓΕΤΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_624edcaef83911741e73dfa02bff29e5 = L.marker(
+                [39.740936, 22.2873299],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_413533b2e9bfd0c1633194034a57dc53 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_0be705369f3651b45d47b5c26e7bec5f = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OpM6lzqHOnc6RzpLOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gwqvOkc6TzqHOn86kzpnOms6fzqMgzprOpM6Xzp3On86kzqHOn86mzpnOms6fzqMgzqPOpc6dzpXOpM6RzpnOoc6ZzqPOnM6fzqMgzprOoc6VzpHOpM6fzqMgzpXOm86VzqXOmM6VzqHOkc6jIM6Szp/Oo86azpfOoyDigJMgzp/OvC7OoC7Cuy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjkzNzEzMTY0NDxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6gzqHOn86VzpTOoc6fzqMgzqTPg8+MzrrOsc69zr/PgiDOk861z47Pgc6zzrnOv8+CIM6kOiA2OTMgNzMxMTE3NiAgzpHOnc6kzpnOoM6hzp/Olc6UzqHOn86jIM6azrHPgc6yzr/Phc69zq/OtM6/z4UgzobOvc69zrEgzqQ6IDY5NDg4MjE2MDAgIM6TzqHOkc6czpzOkc6kzpXOkc6jIM6TzrrOsc69z4TOts+Oz4HOsc+CIM6Zz4nOrM69zr3Ot8+CIM6kOiA2OTc0ODUyMTEwICDOpM6RzpzOmc6RzqMgzqPOsc68zrHPgc6sz4IgzpXPgM6xzrzOtc65zr3Pjs69zrTOsc+CIM6kOiA2OTg3NDM2OTE1ICDOnM6VzpvOn86jIM6Tz4HPjM+DzrTOt8+CIM6Zz4nOrM69zr3Ot8+CIM6kOiA2OTczNDAxMzQ1PGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL2VsbGluaWtvc21vc3hvcy5nci8iIHRhcmdldD0iX2JsYW5rIj5PcGVuIExpbms8L2E+PGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_413533b2e9bfd0c1633194034a57dc53.setContent(i_frame_0be705369f3651b45d47b5c26e7bec5f);
+            
+        
+
+        marker_624edcaef83911741e73dfa02bff29e5.bindPopup(popup_413533b2e9bfd0c1633194034a57dc53)
+        ;
+
+        
+    
+    
+            marker_624edcaef83911741e73dfa02bff29e5.bindTooltip(
+                `<div>
+                     ΤΥΡΝΑΒΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4a74fdd196153979e0c80f99f9cb0969 = L.marker(
+                [39.2935508, 22.3841132],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_543663bf6b4c3b426ee67ae770d62845 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_eeab53e3e563fac6c958d74d6ae44b4f = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzqHOo86RzpvOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IMKrzp8uzqAuIM6TzpHOm86RzprOpM6fzqMgzpHOk86hzp/OpM6ZzprOn86jIM6azqTOl86dzp/OpM6hzp/Ops6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6mzpHOoc6jzpHOm86pzp3Cuzxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTEwMjU1NzI8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_543663bf6b4c3b426ee67ae770d62845.setContent(i_frame_eeab53e3e563fac6c958d74d6ae44b4f);
+            
+        
+
+        marker_4a74fdd196153979e0c80f99f9cb0969.bindPopup(popup_543663bf6b4c3b426ee67ae770d62845)
+        ;
+
+        
+    
+    
+            marker_4a74fdd196153979e0c80f99f9cb0969.bindTooltip(
+                `<div>
+                     ΦΑΡΣΑΛΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b6fd2e7db3da8dc12fe0933eed1a142f = L.marker(
+                [39.3463085, 22.3381436],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_edb0cef4cb72de2a8cb634f3e948e2f6 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_b3e9b71432373221d17cc3656ced844a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6lzqXOlM6hzpnOnyDOps6RzqHOo86RzpvOqc6dPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gwqvOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOkc6TzpXOm86RzpTOmc6dzp/OpSDOk86RzpvOkc6azqTOn86jIM6RzpPOoc6fzqTOmc6azp/OpSDOo86lzp3Olc6kzpHOmc6hzpnOo86czp/OpSDOps6RzqHOo86RzpvOqc6dICIgzp8gzpXOnc6ZzqDOlc6RzqMgIiDCuy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk3Mzc0MTI2NTxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vZW5pcGVhc2Fncm8uZ3IvCgrOoM+Bz4zOtc60z4HOv8+CIM6Tzr/Pjc+DzrnOv8+CIM6dzrnOus+MzrvOsc6/z4IgIM6Rzr3PhM65z4DPgc+MzrXOtM+Bzr/PgiDOoM6xz4XOu86/zr3OrM+DzrnOv8+CIM6dzrnOus+MzrvOsc6/z4IgIM6kzrHOvM61zq/Osc+CIM6WzqzOvc+EzrbOsc+CIM6az4nOvc+Dz4TOsc69z4TOr869zr/PgiAgzpPPgc6xzrzOvM6xz4TOrc6xz4IgzpTOv8+FzrvOus65zqzPgc6/zrPOu86/z4UgzpzOrM+BzrnOv8+CICDOnM6tzrvOv8+CIM6azrHPgc6xzpDPg866zr/PgiDOkc64zrHOvc6sz4POuc6/z4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_edb0cef4cb72de2a8cb634f3e948e2f6.setContent(i_frame_b3e9b71432373221d17cc3656ced844a);
+            
+        
+
+        marker_b6fd2e7db3da8dc12fe0933eed1a142f.bindPopup(popup_edb0cef4cb72de2a8cb634f3e948e2f6)
+        ;
+
+        
+    
+    
+            marker_b6fd2e7db3da8dc12fe0933eed1a142f.bindTooltip(
+                `<div>
+                     ΕΥΥΔΡΙΟ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c8b0a2c5be59e16fba2ddd1ce952771a = L.marker(
+                [39.6334396, 22.3995591],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_8f5bd415d9c1ea0913819c936e153494 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_4f5ca0a4961000d4834eb3222de09ad3 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDCq86fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6TzpHOm86RzprOpM6fzqMgzprOkc6ZIM6TzpHOm86RzprOpM6fzpzOmc6azqnOnSDOoM6hzp/Omc6fzp3OpM6pzp0gIs6RzpPOoc6fzqTOmc6azpXOoyDOlc6gzpnOp86VzpnOoc6ZzqPOlc6ZzqMgzpvOkc6hzpnOo86RzqMgzpEnIM6ZzprOlSAiIMK7PGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjkzNzAwODU3Nzxicj48c3Ryb25nPlVSTDo8L3N0cm9uZz4gPGEgaHJlZj0iaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3NwaXJvcy5rYXRzYW1ha2FzP2xvY2FsZT1lbF9HUiIgdGFyZ2V0PSJfYmxhbmsiPk9wZW4gTGluazwvYT48YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_8f5bd415d9c1ea0913819c936e153494.setContent(i_frame_4f5ca0a4961000d4834eb3222de09ad3);
+            
+        
+
+        marker_c8b0a2c5be59e16fba2ddd1ce952771a.bindPopup(popup_8f5bd415d9c1ea0913819c936e153494)
+        ;
+
+        
+    
+    
+            marker_c8b0a2c5be59e16fba2ddd1ce952771a.bindTooltip(
+                `<div>
+                     ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2fe04ca087de79d898264a34f3cf1e24 = L.marker(
+                [39.5200104, 22.3187142],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_bb64aeb5616b0afae863f0296db87815 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_d150000bbb86c3d9bd1045a4589a747c = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6hzpHOnc6dzqnOnc6RzqM8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiBJS0UgzpzOqc6hzpHOmc6kzpcgzprOoc6Rzp3Onc6pzp3Okc6jIC0gzp/OvC7OoC4gPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjkzMjI3NDk3NTxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_bb64aeb5616b0afae863f0296db87815.setContent(i_frame_d150000bbb86c3d9bd1045a4589a747c);
+            
+        
+
+        marker_2fe04ca087de79d898264a34f3cf1e24.bindPopup(popup_bb64aeb5616b0afae863f0296db87815)
+        ;
+
+        
+    
+    
+            marker_2fe04ca087de79d898264a34f3cf1e24.bindTooltip(
+                `<div>
+                     ΚΡΑΝΝΩΝΑΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3dc07004a8e14ff799784795ce40fb0f = L.marker(
+                [40.1261577, 22.1567741],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_79967050f8f144fbaa6fd12c8add64aa = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_5a3a8a27195640e90901d2339a538bce = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86ZzpLOkc6UzpkgzpXOm86RzqPOo86fzp3Okc6jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzpouzqMuIM6bzpnOks6RzpTOmc6fzqUgIMKrzpLOn86jzprOn86jwrstzpXOmM6VzpHOozxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTMwNDEzNDE8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiAgzqDOoc6fzpXOlM6hzp/OoyA6IM6Rzp3Okc6jzqTOkc6jzpnOn86jIM6Rzp3OpM6pzp3Omc6fzqU8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_79967050f8f144fbaa6fd12c8add64aa.setContent(i_frame_5a3a8a27195640e90901d2339a538bce);
+            
+        
+
+        marker_3dc07004a8e14ff799784795ce40fb0f.bindPopup(popup_79967050f8f144fbaa6fd12c8add64aa)
+        ;
+
+        
+    
+    
+            marker_3dc07004a8e14ff799784795ce40fb0f.bindTooltip(
+                `<div>
+                     ΛΙΒΑΔΙ ΕΛΑΣΣΟΝΑΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ede6533e387bf2eec6e807aa0ca62a42 = L.marker(
+                [39.8266777, 22.3080144],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_317f8231e6c7f60a08c0206e6db53ad2 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_e60aea47ab758f0289cdf3117dcf9d0e = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Okc6hzpPOpc6hzp/OoM6fzqXOm86ZPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMgwqvOoM6RzqHOkc6TzqnOk86fzpkgzpHOoc6TzqXOoc6fzqDOn86lzpvOmc6fzqXCuyAgICAgICAgPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5MjA0MTA0Mzxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vYWdyb3Rpa29zc3luZXRhaXJpc21vc2FyZ3lyb3BvdWxlaW91LmNvbS5nci9pbmRleC5waHA/bD1lbAoKzqDPgc+MzrXOtM+Bzr/PgjogzpXPhc6szrPOs861zrvOv8+CIM6bzq3PhM+DzrnOv8+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_317f8231e6c7f60a08c0206e6db53ad2.setContent(i_frame_e60aea47ab758f0289cdf3117dcf9d0e);
+            
+        
+
+        marker_ede6533e387bf2eec6e807aa0ca62a42.bindPopup(popup_317f8231e6c7f60a08c0206e6db53ad2)
+        ;
+
+        
+    
+    
+            marker_ede6533e387bf2eec6e807aa0ca62a42.bindTooltip(
+                `<div>
+                     ΑΡΓΥΡΟΠΟΥΛΙ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3a9d0d163291baf86565cf47194efe46 = L.marker(
+                [39.6767565, 22.308213],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_fad7079bc3c6c1ae2e73eeebeb93cd43 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_fd79e75f05bacd7b51c46dd06e704e58 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6bzpHOpM6Rzp3On86lzpvOmc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMgzqDOm86RzqTOkc6dzp/Opc6bzpnOqc6dIMKrzqbOoc6fzqXOpM6fzqDOl86TzpfCuyAgICAgICAgPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDgzMTQ3OTxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6gz4HPjM61zrTPgc6/z4I6IM6az4nOvc+Dz4TOsc69z4TOr869zr/PgiAozprPjs+Dz4TOsc+CKSDOnM6xzrvOrM66zr/PggoozqPOtSDOtM63zrzOv8+DzrnOtc+NzrzOsc+EzrEgz4TOv8+FIDIwMjIgzrHOvc6xz4bOrc+BzrXPhM6xzrkgz4nPgiDPgM+Bz4zOtc60z4HOv8+CIM+Ezr/PhSDOkS7Ooy4gwqvOps+Bzr/Phc+Ezr/PgM63zrPOrsK7IM6gzrvOsc+EzrHOvc6/z4XOu86vz4nOvS4pPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_fad7079bc3c6c1ae2e73eeebeb93cd43.setContent(i_frame_fd79e75f05bacd7b51c46dd06e704e58);
+            
+        
+
+        marker_3a9d0d163291baf86565cf47194efe46.bindPopup(popup_fad7079bc3c6c1ae2e73eeebeb93cd43)
+        ;
+
+        
+    
+    
+            marker_3a9d0d163291baf86565cf47194efe46.bindTooltip(
+                `<div>
+                     ΠΛΑΤΑΝΟΥΛΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fdb8aee73ac69cbba8ec59b7db82ffb1 = L.marker(
+                [39.8946279, 22.188631],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_325159a8ff985e76c69ffe7cad342a63 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_8bcedeb669e297985985f158d36af568 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6bzpHOo86jzp/Onc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuICLOlc6dzqnOo86XIM6VzpvOkc6jzqPOn86dzpHOoyItzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6mzqXOpM6ZzprOl86jIM6azpHOmSDOls6pzpnOms6XzqMgzqDOkc6hzpHOk86pzpPOl86jIM6Vzp3Oqc6jzpcgzpXOm86RzqPOo86fzp3Okc6jLc6VzpjOlc6RzqM8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDkzMDIyNTIyLCAyNDkzMDIzMDgyPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gzqDPgc+MzrXOtM+Bzr/PgjrOkc64zrHOvc6sz4POuc6/z4IgzqPPhM6/z43PgM6xz4IKzpHOvc+EzrnPgM+Bz4zOtc60z4HOv8+COiDOoM6xzr3Osc6zzrnPjs+EzrcgzpzPgM+MzrvOtwrOk8+BzrHOvM68zrHPhM6tzrHPgjrOmM61z4zOtM+Jz4HOvyDOnM63zr3OrArOpM6xzrzOr86xOs6Zz4nOrM69zr3Ot8+CIM6TzrHOu86sz4HOsc+CCs6czq3Ou86/z4I6IM6TzrnPjs+BzrPOv8+CIM6az4XPgc65zrvOu86vzrTOt8+CLjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_325159a8ff985e76c69ffe7cad342a63.setContent(i_frame_8bcedeb669e297985985f158d36af568);
+            
+        
+
+        marker_fdb8aee73ac69cbba8ec59b7db82ffb1.bindPopup(popup_325159a8ff985e76c69ffe7cad342a63)
+        ;
+
+        
+    
+    
+            marker_fdb8aee73ac69cbba8ec59b7db82ffb1.bindTooltip(
+                `<div>
+                     ΕΛΑΣΣΟΝΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c605a5065844dfb1628dbcfc69ee4c3b = L.marker(
+                [39.2996809, 22.3845447],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_85e541b4b2248cb956ab416f74c8d9b3 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_22ce5552809015b0be57c562fed29e5f = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzqHOo86RzpvOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6RLs6jLiDOks6RzpzOks6RzprOn86gzpHOoc6RzpPOqc6TzqnOnSDOps6RzqHOo86RzpvOqc6dIMKrQ09UVE9OIM6mzpHOoc6jzpHOm86RwrsgPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5MTAyNDA5Nwo8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bzr/Otc60z4HOv8+COiDOo86szrLOss6xz4IgzqDOsc+HzrHPhM6vz4HOv86zzrvOv8+FPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_85e541b4b2248cb956ab416f74c8d9b3.setContent(i_frame_22ce5552809015b0be57c562fed29e5f);
+            
+        
+
+        marker_c605a5065844dfb1628dbcfc69ee4c3b.bindPopup(popup_85e541b4b2248cb956ab416f74c8d9b3)
+        ;
+
+        
+    
+    
+            marker_c605a5065844dfb1628dbcfc69ee4c3b.bindTooltip(
+                `<div>
+                     ΦΑΡΣΑΛΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_dd347fb4b967d016fd00510e88b8908c = L.marker(
+                [39.3320731999999, 22.3767329180885],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_3b8ee1a9af07e40101162f9f3cb3ec25 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_7286ad121a6a2c915d16077f3a656ec4 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oks6RzqPOmc6bzpkgzqbOkc6hzqPOkc6bzqnOnTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6RLs6jLiDOks6RzqPOmc6bzpkgzqbOkc6hzqPOkc6bzqnOnSDigJMgzp/OvC7OoC4gzpLOkc6czpLOkc6azpnOn86lIM6SzpHOo86ZzpvOmSDOps6RzqHOo86RzpvOqc6dPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDIzNDg3IC02OTc0ODg4OTY8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bzr/Otc60z4HOv8+COiDOps+Oz4TOuc6/z4IgzqTPgc65zrHOvc+EzrHPhs+FzrvOu8+Mz4DOv8+FzrvOv8+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_3b8ee1a9af07e40101162f9f3cb3ec25.setContent(i_frame_7286ad121a6a2c915d16077f3a656ec4);
+            
+        
+
+        marker_dd347fb4b967d016fd00510e88b8908c.bindPopup(popup_3b8ee1a9af07e40101162f9f3cb3ec25)
+        ;
+
+        
+    
+    
+            marker_dd347fb4b967d016fd00510e88b8908c.bindTooltip(
+                `<div>
+                     ΒΑΣΙΛΙ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_47f46c8c5d0b5ed84086e5d3670bcab7 = L.marker(
+                [39.6660996, 22.3957245],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_21b89ae676da97aaf01305de45ba68e7 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_6a596401ed031fece42740ed9b620fbd = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ok86ZzpHOnc6dzp/Opc6bzpc8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkS7Ooy4gzpPOmc6Rzp3Onc6fzqXOm86XzqMtzpXOmM6VzpHOozxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTA1OTEwNjA8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiBodHRwczovL3d3dy5mYWNlYm9vay5jb20vc2hhcmUvMUQ1eHFoMjNwMi8/bWliZXh0aWQ9d3dYSWZyICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIM6gz4HPjM61zrTPgc6/z4I6IM6bzrXPhc+Ezq3Pgc63z4Igzp3PhM6szr3Ov8+CICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICDOkc69z4TOuc+Az4HPjM61zrTPgc6/z4I6IM6TzrnOrM69zr3Ot8+CIM6czrHOus+Bzq7Pgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_21b89ae676da97aaf01305de45ba68e7.setContent(i_frame_6a596401ed031fece42740ed9b620fbd);
+            
+        
+
+        marker_47f46c8c5d0b5ed84086e5d3670bcab7.bindPopup(popup_21b89ae676da97aaf01305de45ba68e7)
+        ;
+
+        
+    
+    
+            marker_47f46c8c5d0b5ed84086e5d3670bcab7.bindTooltip(
+                `<div>
+                     ΓΙΑΝΝΟΥΛΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0e2ad8f101562a0f9dc315305db6b741 = L.marker(
+                [39.8014594, 22.3418543],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_cc92fba4f8e037f73c99854f567ad468 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_3950430d3743d3ceae7722e2367fa0fa = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OlM6VzpvOlc6hzpnOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6RLs6jLiDOlM6VzpvOlc6hzpnOqc6dIOKAkyDOn868Ls6gPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5MjA1MTA2Njxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6gz4HPjM61zrTPgc6/z4I6ICDOlM63zrzOrs+Ez4HOt8+CIM6TzrHPgc6zzrHOu86tz4TPg865zr/PgiAgICAgICAgICAgICAgICAgICAgICAgICDOk865zrEgz4PPhc69zrHOvc+Ezq7Pg861zrnPgiDPg8+Fzr3Otc+EzrHOuc+BzrnPg868z47OvSDPhM6/z4UgzpTOrs68zr/PhSDOpM+Fz4HOvc6szrLOv8+FIM61zrzPhs6xzr3Or862zrXPhM6xzrkgz4nPgiDOtc66z4DPgc+Mz4PPic+Azr/PgiDPhM6/z4UgzpEuzqMuIM6UzrXOu861z4HOr8+Jzr0gzr8gzpnPic6szr3Ovc63z4IgzpvOuc6szrPOus6xz4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_cc92fba4f8e037f73c99854f567ad468.setContent(i_frame_3950430d3743d3ceae7722e2367fa0fa);
+            
+        
+
+        marker_0e2ad8f101562a0f9dc315305db6b741.bindPopup(popup_cc92fba4f8e037f73c99854f567ad468)
+        ;
+
+        
+    
+    
+            marker_0e2ad8f101562a0f9dc315305db6b741.bindTooltip(
+                `<div>
+                     ΔΕΛΕΡΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_002417afa2dc79b6ac67dfa2d87232ed = L.marker(
+                [39.803351747158814, 22.34168990306288],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_d000f0ffc9216048ffdcf9dbf15f6ef0 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_884d41278e32b9b7c81a94d79c77bc2a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OlM6VzpvOlc6hzpnOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6RzrPPgc6/z4TOuc66z4zPgiDOo8+Fzr3Otc+EzrHOuc+BzrnPg868z4zPgiAgwqvOoM6hzp/Oqs6fzp3OpM6RIM6UzpXOm86VzqHOmc6pzp0gzpPOl86jPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly93d3cuYXNkZWxlcmlvbi5nci8jaG9tZQoKzpHOs8+Bzr/PhM65zrrPjM+CIM6jz4XOvc61z4TOsc65z4HOuc+DzrzPjM+CICDCq86gzqHOn86qzp/Onc6kzpEgzpTOlc6bzpXOoc6ZzqnOnSDOk86XzqM8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_d000f0ffc9216048ffdcf9dbf15f6ef0.setContent(i_frame_884d41278e32b9b7c81a94d79c77bc2a);
+            
+        
+
+        marker_002417afa2dc79b6ac67dfa2d87232ed.bindPopup(popup_d000f0ffc9216048ffdcf9dbf15f6ef0)
+        ;
+
+        
+    
+    
+            marker_002417afa2dc79b6ac67dfa2d87232ed.bindTooltip(
+                `<div>
+                     ΔΕΛΕΡΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ff9fa701438e746360e74f068ad1d472 = L.marker(
+                [39.6886197, 22.3378489],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_88a56e1f483ceaafb88a3cc99aa7c1c3 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_3201ec0095d03c116c04c340bac69137 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OlM6Vzp3OlM6hzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkS7Ooy4gzpTOlc6dzpTOoc6pzp0gwqvOk86RzpnOkSDOps6hzp/Opc6qzqTCuy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDgzMTMzMTxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd2ViLmZhY2Vib29rLmNvbS9nYWlhZnJ1aXQvP2xvY2FsZT1lbF9HUiZfcmRjPTEmX3JkciMKCs6gz4HPjM61zrTPgc6/z4IgzqfPgc6uz4PPhM6/z4IgzqTOsc+DzrnOv8+NzrvOsc+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_88a56e1f483ceaafb88a3cc99aa7c1c3.setContent(i_frame_3201ec0095d03c116c04c340bac69137);
+            
+        
+
+        marker_ff9fa701438e746360e74f068ad1d472.bindPopup(popup_88a56e1f483ceaafb88a3cc99aa7c1c3)
+        ;
+
+        
+    
+    
+            marker_ff9fa701438e746360e74f068ad1d472.bindTooltip(
+                `<div>
+                     ΔΕΝΔΡΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8db865683cfe354c074d17451fa484e6 = L.marker(
+                [39.3463085, 22.3381436],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_58b30adf09fbddbf2588537fa602ab4f = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_37e526b0f48d216d59266a0eec1d497e = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6lzqXOlM6hzpnOnyDOps6RzqHOo86RzpvOqc6dPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuIM6VzqDOkc6hzqfOmc6RzqMgzqbOkc6hzqPOkc6bzqnOnSDOnyDOlc6dzpnOoM6VzpHOoyDigJMgzp/OvC7OoC4gzp/Oo86gzqHOmc6pzp08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTQ1NDgyOTA0PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly9lbmlwZWFzYWdyby5nci8KCs6gz4HPjM61zrTPgc6/z4IgzpPOv8+Nz4POuc6/z4Igzp3Ouc66z4zOu86xzr/PgiAgzpHOvc+EzrnPgM+Bz4zOtc60z4HOv8+CIM6gzrHPhc67zr/Ovc6sz4POuc6/z4Igzp3Ouc66z4zOu86xzr/PgiAgzqTOsc68zrXOr86xz4IgzpbOrM69z4TOts6xz4IgzprPic69z4PPhM6xzr3PhM6vzr3Ov8+CICDOk8+BzrHOvM68zrHPhM6tzrHPgiDOlM6/z4XOu866zrnOrM+Bzr/Os867zr/PhSDOnM6sz4HOuc6/z4IgIM6czq3Ou86/z4IgzprOsc+BzrHOkM+DzrrOv8+CIM6RzrjOsc69zqzPg865zr/Pgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_58b30adf09fbddbf2588537fa602ab4f.setContent(i_frame_37e526b0f48d216d59266a0eec1d497e);
+            
+        
+
+        marker_8db865683cfe354c074d17451fa484e6.bindPopup(popup_58b30adf09fbddbf2588537fa602ab4f)
+        ;
+
+        
+    
+    
+            marker_8db865683cfe354c074d17451fa484e6.bindTooltip(
+                `<div>
+                     ΕΥΥΔΡΙΟ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4284c7efc51745bb4b4185c164881ff7 = L.marker(
+                [39.4485233, 22.535665],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_98ef12ac2ea203f92580dc4c4544b8cc = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_4cada4576e76916d84479fa182253f53 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzpvOnyDOnc6VzqHOnyDOm86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkS7Ooy4gzprOkc6bzp/Onc6VzqHOmc6kzqnOnSDigJMgzp/OvC7OoC7CuyA8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwNzQxMjc2PGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_98ef12ac2ea203f92580dc4c4544b8cc.setContent(i_frame_4cada4576e76916d84479fa182253f53);
+            
+        
+
+        marker_4284c7efc51745bb4b4185c164881ff7.bindPopup(popup_98ef12ac2ea203f92580dc4c4544b8cc)
+        ;
+
+        
+    
+    
+            marker_4284c7efc51745bb4b4185c164881ff7.bindTooltip(
+                `<div>
+                     ΚΑΛΟ ΝΕΡΟ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_17a83744561795e081c53c289084d2f3 = L.marker(
+                [39.8431022, 22.7626651],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_7a2faf6ee257a57dd7081366d27d80f1 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_0333943cf7af510f3e3d44d8c419865a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzqHOmc6kzqPOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6RLs6jLiDOms6RzqHOmc6kzqPOkc6jLc6jzqTOn86czpnOn86lICLOms6RzqHOoM6fzpkgzprOmc6jzqPOkc6Szp/OpSI8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTM3NzMxOTA1PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly93d3cuYWNrYXN0LmdyLwoKzqDPgc+MzrXOtM+Bzr/PgjogzqTPgc65zrHOvc+EzrHPhs+NzrvOu86/z4UgzpXPhc64z43OvM65zr/Pgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_7a2faf6ee257a57dd7081366d27d80f1.setContent(i_frame_0333943cf7af510f3e3d44d8c419865a);
+            
+        
+
+        marker_17a83744561795e081c53c289084d2f3.bindPopup(popup_7a2faf6ee257a57dd7081366d27d80f1)
+        ;
+
+        
+    
+    
+            marker_17a83744561795e081c53c289084d2f3.bindTooltip(
+                `<div>
+                     ΚΑΡΙΤΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f8ee804c1a1536029568358946917b21 = L.marker(
+                [39.5912135, 22.4369657],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_2642565550b2ad18a287e46e68db1249 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_c0e117f89930f44b0605e9dda63f31a9 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6ZzpvOlc6bzpXOoTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6RLs6jLiDOms6ZzpvOlc6bzpXOoeKAnSDigJMgzp/OvC7OoDxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTMwMTUwMTY8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bzr/Otc60z4HOv8+COiDOkc+Az4zPg8+Ezr/Ou86/z4IgzpzOv8+Nz4POuc6/z4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_2642565550b2ad18a287e46e68db1249.setContent(i_frame_c0e117f89930f44b0605e9dda63f31a9);
+            
+        
+
+        marker_f8ee804c1a1536029568358946917b21.bindPopup(popup_2642565550b2ad18a287e46e68db1249)
+        ;
+
+        
+    
+    
+            marker_f8ee804c1a1536029568358946917b21.bindTooltip(
+                `<div>
+                     ΚΙΛΕΛΕΡ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b2b0cf45efc2a9b19fa89029c2ead183 = L.marker(
+                [39.2949611, 22.384792],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_a1ed95d5c003dfc0f2cd79441cce6287 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_93ffdde4d533de7deb6b5ba9ae2cd065 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Okc6TLs6azqnOo86kzpHOnc6kzpnOnc6fzqMgzqbOkc6hzqPOkc6bzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkS7Ooy4gzp8gzqDOn86bzqXOlM6RzpzOkc6jICDigJMgzp/OvC7OoC48YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTc3NTk0MDcxPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gIM6gz4HPjM61zrTPgc6/z4I6IM6aLiDOnM+Az4HOrc67zrvOsc+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_a1ed95d5c003dfc0f2cd79441cce6287.setContent(i_frame_93ffdde4d533de7deb6b5ba9ae2cd065);
+            
+        
+
+        marker_b2b0cf45efc2a9b19fa89029c2ead183.bindPopup(popup_a1ed95d5c003dfc0f2cd79441cce6287)
+        ;
+
+        
+    
+    
+            marker_b2b0cf45efc2a9b19fa89029c2ead183.bindTooltip(
+                `<div>
+                     ΑΓ.ΚΩΣΤΑΝΤΙΝΟΣ ΦΑΡΣΑΛΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_438d0b17f9400c974ace76a057ee0091 = L.marker(
+                [39.6767565, 22.308213],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ffa7b8623faa520a9db909f89820dbdb = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_768ba91ad56796026717e9b5da95b09c = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6bzpHOpM6Rzp3On86lzpvOmc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuIM6gzpvOkc6kzpHOnc6fzqXOm86ZzqnOnSDOn86gzpXOk86RPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDgzMTM1Njxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6gz4HPjM61zrTPgc6/z4IgzprPic69z4PPhM6xzr3PhCfOuc69zr/PgiDOnM6xzrvOrM66zr/Pgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ffa7b8623faa520a9db909f89820dbdb.setContent(i_frame_768ba91ad56796026717e9b5da95b09c);
+            
+        
+
+        marker_438d0b17f9400c974ace76a057ee0091.bindPopup(popup_ffa7b8623faa520a9db909f89820dbdb)
+        ;
+
+        
+    
+    
+            marker_438d0b17f9400c974ace76a057ee0091.bindTooltip(
+                `<div>
+                     ΠΛΑΤΑΝΟΥΛΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b8e9a99dc9b3fc81bb635aa18cecafb6 = L.marker(
+                [39.3493493, 22.26523],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_d78f7e5cb7ab103efe63cda9235b624e = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_838a8bb80db39d92275fbfa7a7f3e0b9 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6fzpvOpc6dzpXOoc6ZIM6mzpHOoc6jzpHOm86pzp08L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkS7Ooy4gzqDOn86bzqXOnc6VzqHOmc6fzqUg4oCczpXOpSDOk86X4oCdIOKAkyDOn868Ls6gLs6SzqzOvM6yzrHOus6/z4I8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTc0NzU0NTMwPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_d78f7e5cb7ab103efe63cda9235b624e.setContent(i_frame_838a8bb80db39d92275fbfa7a7f3e0b9);
+            
+        
+
+        marker_b8e9a99dc9b3fc81bb635aa18cecafb6.bindPopup(popup_d78f7e5cb7ab103efe63cda9235b624e)
+        ;
+
+        
+    
+    
+            marker_b8e9a99dc9b3fc81bb635aa18cecafb6.bindTooltip(
+                `<div>
+                     ΠΟΛΥΝΕΡΙ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bf1e3f14e993307b300e1c1a17c38543 = L.marker(
+                [39.6616681, 22.7864482],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_6c3838fc5d8dda755ba4949d3c217899 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_588b527f21419229df14195418af636f = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6fzqTOkc6czpnOkSDOkc6TzpnOkc6jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuIM6gzp/OpM6RzpzOmc6RzqMtzqPOms6XzqTOl86jIMKrzqTOnyDOnM6RzqXOoc6fzpLOn86lzp3OmcK7IDxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5NzcyNjk1Nzc8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiBodHRwczovL2FjcG90YW1pYXNraXRpLmNvbS8/dXRtX3NvdXJjZT1jaGF0Z3B0LmNvbSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIM6gz4HPjM61zrTPgc6/z4I6IM6Vz4XOrM6zzrPOtc67zr/PgiDOnM6xzr3Or866zrHPgiAgICAgPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_6c3838fc5d8dda755ba4949d3c217899.setContent(i_frame_588b527f21419229df14195418af636f);
+            
+        
+
+        marker_bf1e3f14e993307b300e1c1a17c38543.bindPopup(popup_6c3838fc5d8dda755ba4949d3c217899)
+        ;
+
+        
+    
+    
+            marker_bf1e3f14e993307b300e1c1a17c38543.bindTooltip(
+                `<div>
+                     ΠΟΤΑΜΙΑ ΑΓΙΑΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9c2210cc726201acc3d5035a209390a7 = L.marker(
+                [39.919306, 22.5905354],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_aca5fee0cf269403918da009704f53a1 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_9ff25ac642935165705b2adc218a56ae = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6lzqHOk86VzqTOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuIM6gzqXOoc6TzpXOpM6fzqUgIs6RzprOpM6Zzp3Omc6UzpnOn86lIjxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5NDU4MDY0OTg8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiBodHRwczovL3B5cmdldG9za2l3aS5jb20vaG9tZS8KCs6Vz4XOuM+FzrzOuc6/z4UgzpjOsc69zrHPg863z4IgIM6gz4HPjM61zrTPgc6/z4IKPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_aca5fee0cf269403918da009704f53a1.setContent(i_frame_9ff25ac642935165705b2adc218a56ae);
+            
+        
+
+        marker_9c2210cc726201acc3d5035a209390a7.bindPopup(popup_aca5fee0cf269403918da009704f53a1)
+        ;
+
+        
+    
+    
+            marker_9c2210cc726201acc3d5035a209390a7.bindTooltip(
+                `<div>
+                     ΠΥΡΓΕΤΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a98f625996f817c2988e698c443d92b4 = L.marker(
+                [39.7751477, 22.5750719],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_3c43e5d4daf4aed98d98961ccb3d157e = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_1dab2d47827dd7d18d030cb1bd060a32 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6fzqXOoc6dzpHOoc6ZPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuzp8uzqAuIM6gzp/Opc6hzp3Okc6hzpnOn86lIOKAnM6kzp8gzpvOmc6fzpTOlc6dzqTOoc6f4oCdIC0gzp/OvC7OoC48YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTc3OTg4MDA5LTY5NzAxNzMwMDA8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiAKCs6dzqTOkc6dzpHOks6RzqHOkc6jIM6UzrfOvM6uz4TPgc63z4IgNjk3Nzk4ODAwOTxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_3c43e5d4daf4aed98d98961ccb3d157e.setContent(i_frame_1dab2d47827dd7d18d030cb1bd060a32);
+            
+        
+
+        marker_a98f625996f817c2988e698c443d92b4.bindPopup(popup_3c43e5d4daf4aed98d98961ccb3d157e)
+        ;
+
+        
+    
+    
+            marker_a98f625996f817c2988e698c443d92b4.bindTooltip(
+                `<div>
+                     ΠΟΥΡΝΑΡΙ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3928981a51b257121235bf7267d1de86 = L.marker(
+                [39.8038097, 22.4916561],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_979b754e9c5938f331ef4d4feed9aafd = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_35b1ac7389d088442c78f535c233d6e6 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OnM6RzprOoc6lzqfOqc6hzpk8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkc6TzqHOn86kLs6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6RLs6jLiDOkc6dzpHOoM6kzqXOns6XIM6czpHOms6hzqXOp86pzqHOmc6fzqUtzp/OnC7OoC3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5NTAyMjI5MDxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd3d3Lm9tcGFtYS5nci9lbC8KCs6UzrnOv865zrrOt8+EzrnOus+MIM6jz4XOvM6yzr/Pjc67zrnOvyDOoM+Bz4zOtc60z4HOv8+COiDOnM63z4TPg86/zrPOuc6szr3Ovc63z4Igzp3Ouc66z4zOu86xzr/PgiAgzpTOuc6xz4fOtc65z4HOuc+Dz4TOuc66zq4gzpXPgM65z4TPgc6/z4DOriDOk866zrHOvM+Azq3PhM6xz4Igzp7Otc69zr/Phs+Ozr0gzpzPgM65z4TPg86sz4HOsc+CIM6RzrjOsc69zqzPg865zr/PgiDOpM+DzrnOv8+Nz4TPgc6xz4IgzpPOtc+Oz4HOs865zr/PgiDOo86xz4rPhM63z4IgzpnPic6szr3Ovc63z4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_979b754e9c5938f331ef4d4feed9aafd.setContent(i_frame_35b1ac7389d088442c78f535c233d6e6);
+            
+        
+
+        marker_3928981a51b257121235bf7267d1de86.bindPopup(popup_979b754e9c5938f331ef4d4feed9aafd)
+        ;
+
+        
+    
+    
+            marker_3928981a51b257121235bf7267d1de86.bindTooltip(
+                `<div>
+                     ΜΑΚΡΥΧΩΡΙ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d4e832f2039e01a631ae67ede905755b = L.marker(
+                [39.5685095, 22.4627299],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_238d00a1f2c94c27a632040de73aee32 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_a8e0f3a7611e69eb547a334ebfcfa9ce = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Onc6ZzprOkc6ZzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkc6TzqHOn86kLs6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6dzpnOms6RzpnOkc6jJyfOnyDOoM6hzp/OnM6XzpjOlc6RzqMnJy3On86cLs6gLjxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTA5MjEyMDg8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiBodHRwczovL2FzbmlrYWlhcy40dHkuZ3IvZWwvYWdyb3Rpa29zLXNpbmV0YWlyaXNtb3MtbmlrYWlhLWxhcmlzYT8KCs6Rzr3PhM+Ozr3Ouc6/z4IgzpEuIM6hzq3Ovc+EzrbOuc6xz4IuIM6kzrfOu86tz4bPic69zr8gzrXPhM6xzrnPgc61zq/Osc+CLCAyNDEwOTIxMjA4LCAyNDEwOTIxMTcwPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_238d00a1f2c94c27a632040de73aee32.setContent(i_frame_a8e0f3a7611e69eb547a334ebfcfa9ce);
+            
+        
+
+        marker_d4e832f2039e01a631ae67ede905755b.bindPopup(popup_238d00a1f2c94c27a632040de73aee32)
+        ;
+
+        
+    
+    
+            marker_d4e832f2039e01a631ae67ede905755b.bindTooltip(
+                `<div>
+                     ΝΙΚΑΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e3bcdc76da780cff76a2be0ceab40561 = L.marker(
+                [39.8958672, 22.187072],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ef44dd5b4e0b9adbb4b72cceb03e2fa2 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_5e90fdf863e6999f9d3381201125afa2 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6bzpHOo86jzp/Onc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6azpHOoM6dzpnOms6fzqMgzqPOpc6dzpXOpM6RzpnOoc6ZzqPOnM6fzqMgzqDOlc6hzpnOn86nzpfOoyDOlc6bzpHOo86jzp/Onc6RzqMg4oCTIM6fLs6gLjxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTMwMjIzODI8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOpM+DzrXPgc+EzrnOus6vzrTOt8+CIM6Zz4nOrM69zr3Ot8+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ef44dd5b4e0b9adbb4b72cceb03e2fa2.setContent(i_frame_5e90fdf863e6999f9d3381201125afa2);
+            
+        
+
+        marker_e3bcdc76da780cff76a2be0ceab40561.bindPopup(popup_ef44dd5b4e0b9adbb4b72cceb03e2fa2)
+        ;
+
+        
+    
+    
+            marker_e3bcdc76da780cff76a2be0ceab40561.bindTooltip(
+                `<div>
+                     ΕΛΑΣΣΟΝΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0fdce9bd69f56d058d0a4f3d9f3d0737 = L.marker(
+                [39.6660996, 22.3957245],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_b96f2c12883fc6c2d419cd5f2aefbf29 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_788af40d4498e68a6dd053744253d907 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ok86ZzpHOnc6dzp/Opc6bzpc8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkc6TzqHOn86kzpnOms6fzqMgzqPOpc6dzpXOpM6RzpnOoc6ZzqPOnM6fzqMgzpPOmc6Rzp3Onc6fzqXOm86XzqMgLSDOn868Ls6gLiDOo86ZzqTOl86hzqnOnTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTA1OTEwNjA8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_b96f2c12883fc6c2d419cd5f2aefbf29.setContent(i_frame_788af40d4498e68a6dd053744253d907);
+            
+        
+
+        marker_0fdce9bd69f56d058d0a4f3d9f3d0737.bindPopup(popup_b96f2c12883fc6c2d419cd5f2aefbf29)
+        ;
+
+        
+    
+    
+            marker_0fdce9bd69f56d058d0a4f3d9f3d0737.bindTooltip(
+                `<div>
+                     ΓΙΑΝΝΟΥΛΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2fcc880f2437bb37d15deff6f79af449 = L.marker(
+                [39.3463085, 22.3381436],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_7a54eb58e663cae3f4cd516c83ac3174 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_616f09b5d6de79e0156bc1ffbaa12fc5 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6lzqXOlM6hzpnOnyDOps6RzqHOo86RzpvOqc6dPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6VzqDOkc6hzqfOmc6RzqMgzqbOkc6hzqPOkc6bzqnOnSDOnyDOlc6dzpnOoM6VzpHOoyDigJMgzp/OvC7OoC4gzpLOkc6czpLOkc6azp/Ooy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk3Mzc0MTI2NTxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vZW5pcGVhc2Fncm8uZ3IvCgrOoM+Bz4zOtc60z4HOv8+CIM6Tzr/Pjc+DzrnOv8+CIM6dzrnOus+MzrvOsc6/z4IgIM6Rzr3PhM65z4DPgc+MzrXOtM+Bzr/PgiDOoM6xz4XOu86/zr3OrM+DzrnOv8+CIM6dzrnOus+MzrvOsc6/z4IgIM6kzrHOvM61zq/Osc+CIM6WzqzOvc+EzrbOsc+CIM6az4nOvc+Dz4TOsc69z4TOr869zr/PgiAgzpPPgc6xzrzOvM6xz4TOrc6xz4IgzpTOv8+FzrvOus65zqzPgc6/zrPOu86/z4UgzpzOrM+BzrnOv8+CICDOnM6tzrvOv8+CIM6azrHPgc6xzpDPg866zr/PgiDOkc64zrHOvc6sz4POuc6/z4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_7a54eb58e663cae3f4cd516c83ac3174.setContent(i_frame_616f09b5d6de79e0156bc1ffbaa12fc5);
+            
+        
+
+        marker_2fcc880f2437bb37d15deff6f79af449.bindPopup(popup_7a54eb58e663cae3f4cd516c83ac3174)
+        ;
+
+        
+    
+    
+            marker_2fcc880f2437bb37d15deff6f79af449.bindTooltip(
+                `<div>
+                     ΕΥΥΔΡΙΟ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3a1c35509f47b27095ece3a7671dd793 = L.marker(
+                [39.3463085, 22.3381436],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_4705cf2eefb79f6073f6818a31609813 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_9e88f420991c1b29f9cb0f00aa4ae534 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6lzqXOlM6hzpnOnyDOps6RzqHOo86RzpvOqc6dPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6VzqDOkc6hzqfOmc6RzqMgzqbOkc6hzqPOkc6bzqnOnSDOnyDOlc6dzpnOoM6VzpHOoyDigJMgzp/OvC7OoC4gzqPOmc6kzpfOoc6pzp0tzpXOmM6VzpHOozxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5Mzc3MjI2ODI1PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly9lbmlwZWFzYWdyby5nci8KCs6gz4HPjM61zrTPgc6/z4IgzpPOv8+Nz4POuc6/z4Igzp3Ouc66z4zOu86xzr/PgiAgzpHOvc+EzrnPgM+Bz4zOtc60z4HOv8+CIM6gzrHPhc67zr/Ovc6sz4POuc6/z4Igzp3Ouc66z4zOu86xzr/PgiAgzqTOsc68zrXOr86xz4IgzpbOrM69z4TOts6xz4IgzprPic69z4PPhM6xzr3PhM6vzr3Ov8+CICDOk8+BzrHOvM68zrHPhM6tzrHPgiDOlM6/z4XOu866zrnOrM+Bzr/Os867zr/PhSDOnM6sz4HOuc6/z4IgIM6czq3Ou86/z4IgzprOsc+BzrHOkM+DzrrOv8+CIM6RzrjOsc69zqzPg865zr/Pgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_4705cf2eefb79f6073f6818a31609813.setContent(i_frame_9e88f420991c1b29f9cb0f00aa4ae534);
+            
+        
+
+        marker_3a1c35509f47b27095ece3a7671dd793.bindPopup(popup_4705cf2eefb79f6073f6818a31609813)
+        ;
+
+        
+    
+    
+            marker_3a1c35509f47b27095ece3a7671dd793.bindTooltip(
+                `<div>
+                     ΕΥΥΔΡΙΟ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_48797d16ddd78e528b012313811003bb = L.marker(
+                [39.7490853, 22.7956135],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ca0c60bf4a3d544db54d755dd287c471 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_8414fc1302e281db1d62b2f9d775286b = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OnM6VzpvOmc6Szp/Omc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6gzpHOoc6RzpPOqc6TzpfOoyDigJMgzpXOnM6gzp/Ooc6ZzpHOoyAtIM6czpXOpM6RzqDOn86ZzpfOo86XzqMgzqbOoc6fzqXOpM6pzp0gzprOkc6ZIM6azpHOo86kzpHOnc6pzp0gzpzOlc6bzpnOks6fzpnOkc6jIMKrzpHOmM6Rzp3Okc6kzpfCuyAtIM6fLs6gLiA8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwNjE5MzEzLTY5NDc2MTAwOTA8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bzr/Otc60z4HOv8+COiDOks6xzrPOs86tzrvOt8+CIM6az4HOsc69zrnPjs+EzrfPgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ca0c60bf4a3d544db54d755dd287c471.setContent(i_frame_8414fc1302e281db1d62b2f9d775286b);
+            
+        
+
+        marker_48797d16ddd78e528b012313811003bb.bindPopup(popup_ca0c60bf4a3d544db54d755dd287c471)
+        ;
+
+        
+    
+    
+            marker_48797d16ddd78e528b012313811003bb.bindTooltip(
+                `<div>
+                     ΜΕΛΙΒΟΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e99dd8130e0e078a8d7e9bb4d75d2d9c = L.marker(
+                [39.919306, 22.5905354],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_1af43f5b49932e53083d019c499bd44a = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_b84516bf3b2f8ae8a6ee053083f7073a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6lzqHOk86VzqTOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6gzqXOoc6TzpXOpM6fzqUgLSDOn868Ls6gLiDOo86ZzqTOl86hzqnOnTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTUwNDE1NzM8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiB3d3cucHlyZ2V0b3NraXdpLmNvbQoKzqDPgc6/zrXOtM+Bzr/PgjogzpHOuM6xzr3OrM+DzrnOv8+CIM6Vz4XOuM+FzrzOr86/z4U8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_1af43f5b49932e53083d019c499bd44a.setContent(i_frame_b84516bf3b2f8ae8a6ee053083f7073a);
+            
+        
+
+        marker_e99dd8130e0e078a8d7e9bb4d75d2d9c.bindPopup(popup_1af43f5b49932e53083d019c499bd44a)
+        ;
+
+        
+    
+    
+            marker_e99dd8130e0e078a8d7e9bb4d75d2d9c.bindTooltip(
+                `<div>
+                     ΠΥΡΓΕΤΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2c3efa56a09a3d92436ae1ce9a0b54c7 = L.marker(
+                [39.5018135, 22.2407165],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_c2d161b82fa68e8ffd4db660ed183d7f = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_e3ab272be66dd69ff76ef345928c542f = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oks6fzqXOnc6RzpnOnc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOmM6Rzp3Okc6jzpnOkc6UzpfOoyAtIM6Szp/Opc6dzpHOmc6dzpEgzpnOms6VPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk3NzIyNjAwMzxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd3d3LmZ1bmRhbWVudGEuZ3IvY29tcGFuaWVzLzE1NzQ2MzY0MDAwMD91dG1fc291cmNlPWNoYXRncHQuY29tIyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIM6UzrnOsc+HzrXOuc+Bzq/Pg8+Ez4HOuc6xLyDOnM6tzrvOv8+COiDOlc+FzrHOs86zzrXOu86vzrEgzpHOuM6xzr3Osc+DzrnOrM60zrcgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIM6Iz4TOsc65z4HOv8+CIC8gzpzOrc67zr/PgjogzpHOuM6xzr3OrM+DzrnOv8+CIM6RzrjOsc69zrHPg865zqzOtM63z4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_c2d161b82fa68e8ffd4db660ed183d7f.setContent(i_frame_e3ab272be66dd69ff76ef345928c542f);
+            
+        
+
+        marker_2c3efa56a09a3d92436ae1ce9a0b54c7.bindPopup(popup_c2d161b82fa68e8ffd4db660ed183d7f)
+        ;
+
+        
+    
+    
+            marker_2c3efa56a09a3d92436ae1ce9a0b54c7.bindTooltip(
+                `<div>
+                     ΒΟΥΝΑΙΝΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_56cc3d02e49d5a3c459647ff4b02b468 = L.marker(
+                [39.7207091, 22.3971905],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ca9204b1852bd62d8b8dee8043a49b40 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_51490458cc062f0fe4e88b7a812d5baa = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzpvOkc6dzpc8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkc6jIM6VzqDOlc6ezpXOoc6TzpHOo86ZzpHOoyDOms6RzpkgzqDOqc6bzpfOo86XzqMgzqPOpc6czqDOpc6hzpfOnc6pzp0gzqHOn86UzpHOms6Zzp3Oqc6dIM6mzpHOm86Rzp3Ol86jIM6azpHOmSDOoM6VzqHOmc6nzqnOoc6pzp08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwOTQxNTM4PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly9hc2Vwc2ZhbGFuaXMuZ3IKCs6gzqHOn86VzpTOoc6fzqMgzpLOn86lzpLOn86lzqPOkc6jIM6TzpXOqc6hzpPOmc6fzqMgz4QuIM6gzrHOvc+EzrXOu86uIM6Rzp3OpC/OlM6hzp/OoyDOps6bzpnOms6RzqMgzqPOn86mzp/Oms6bzpfOoyDPhC4gzpnPic6szr3Ovc63IM6kzpHOnM6ZzpHOoyDOk86azpHOnc6RzqTOo86Zzp/OoyDOp86hzpfOo86kzp/OoyDPhC4gzpTOt868zrfPhM+Bzq/Ov8+FIM6TzqHOkc6czpzOkc6kzpXOkc6jIM6TzprOkc6dzpnOlM6XzqMgzpTOl86czpfOpM6hzpnOn86jIM+ELiDOo8+Jz4TOt8+Bzq/Ov8+FIM6czpXOm86fzqMgzpzOoM6RzprOkc6bzpHOms6XzqMgzpHOoM6fzqPOpM6fzpvOn86jIM+ELiDOp8+Bzq7Pg8+Ezr/PhSDOnM6VzpvOn86jIM6azpHOoc6lzqnOpM6XzqMgzqTOoc6lzqbOqc6dIM+ELiDOp8+Bzq7Pg8+Ezr/PhSDOnM6VzpvOn86jIM6azpHOoc6RzpvOkc6jzprOn86jIM6RzpjOkc6dzpHOo86Zzp/OoyDPhC4gzp3Ouc66zr/Ou86szr/PhQoKPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ca9204b1852bd62d8b8dee8043a49b40.setContent(i_frame_51490458cc062f0fe4e88b7a812d5baa);
+            
+        
+
+        marker_56cc3d02e49d5a3c459647ff4b02b468.bindPopup(popup_ca9204b1852bd62d8b8dee8043a49b40)
+        ;
+
+        
+    
+    
+            marker_56cc3d02e49d5a3c459647ff4b02b468.bindTooltip(
+                `<div>
+                     ΦΑΛΑΝΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_188a3d39fe8c0d2d43506418afa71f1e = L.marker(
+                [39.6319850374873, 22.43358417991722],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_dcdbd426937774bda67ba6d24af8efb4 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_debf288b7414d00baabdafe1bf8f0652 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOkc6jIM6YzpXOo86jzpHOm86pzp0gzqTOn86czpHOpM6fzqDOkc6hzpHOk86pzpPOqc6dICfOmM6VzqPOpM6fJy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMTExNjIwNSwgMjQxMTEwMzEyODxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd3d3LnRoZXNzdG8uZ3IvCgrOoM+Bz4zOtc60z4HOv8+COiDOp8+BzrnPg8+Ez4zOtM6/z4XOu86/z4IgzqPOv8+FzrvOuc+Oz4TOt8+CPGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3d3dy5mYWNlYm9vay5jb20vc3Bpcm9zLmthdHNhbWFrYXM/bG9jYWxlPWVsX0dSIiB0YXJnZXQ9Il9ibGFuayI+T3BlbiBMaW5rPC9hPjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_dcdbd426937774bda67ba6d24af8efb4.setContent(i_frame_debf288b7414d00baabdafe1bf8f0652);
+            
+        
+
+        marker_188a3d39fe8c0d2d43506418afa71f1e.bindPopup(popup_dcdbd426937774bda67ba6d24af8efb4)
+        ;
+
+        
+    
+    
+            marker_188a3d39fe8c0d2d43506418afa71f1e.bindTooltip(
+                `<div>
+                     ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2f1979d903cf41b6bb2159d1828f53ac = L.marker(
+                [39.72538092387552, 22.293402663503244],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_c0df38ae609b4e449450a3073d7972bd = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_aea5ae4b26ff8d60fb8fc0b230da77de = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OpM6lzqHOnc6RzpLOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpEuzqMuIM6VzqDOlc6ezpXOoc6TzpHOo86ZzpHOoyDOms6RzpkgzqDOqc6bzpfOo86XzqMgzp/OoM6pzqHOn86azpfOoM6VzqXOpM6ZzprOqc6dICDOoM6hzp/Omc6fzp3OpM6pzp0gzqTOpc6hzp3Okc6Szp/OpSDOkc6jzpXOoM6fzqAgzqTOpc6hzp3Okc6Szp/OpS3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5MjAyNTM0MywgMjQ5MjAyMjc3MDxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6bzqzOvM+Az4HOv8+CIM6dz4TOrc67zrvOsc+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_c0df38ae609b4e449450a3073d7972bd.setContent(i_frame_aea5ae4b26ff8d60fb8fc0b230da77de);
+            
+        
+
+        marker_2f1979d903cf41b6bb2159d1828f53ac.bindPopup(popup_c0df38ae609b4e449450a3073d7972bd)
+        ;
+
+        
+    
+    
+            marker_2f1979d903cf41b6bb2159d1828f53ac.bindTooltip(
+                `<div>
+                     ΤΥΡΝΑΒΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e227edefe0eaf5722646220e3b9ed472 = L.marker(
+                [39.5683517, 22.5394868],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_14f0079d08309caa1e34abf811d7ab2b = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_b8fc656b33b970157042bdca6b74abad = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Op86RzpvOms6XPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpMuzqMuIM6gzpHOoc6RzpPOqc6TzpfOoyDOms6RzpkgzpXOnM6gzp/Ooc6ZzpHOoyDOkc6TzqHOn86kzpnOms6pzp0gzprOkc6ZIM6azqTOl86dzp/OpM6hzp/Ops6ZzprOqc6dIM6gzqHOn86qzp/Onc6kzqnOnSDOp86RzpvOms6XzqMg4oCczpcgzpHOm86bzpfOm86VzpPOk86lzpfigJ0gLc6fLs6gPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDk2MTE4ODxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6az47Pg8+EzrHPgiDOp86xz4TOts63zrrPic69z4PPhM6xzr3PhM6vzr3Ov8+FIM+Az4HPjM61zrTPgc6/z4IsIM6fzrTPhc+Dz4POrc6xz4IgzqTOts65zrHPhM62zrnOv8+NzrvOt8+CIM6xzr3PhM65z4DPgc+MzrXOtM+Bzr/PgiwgzpTOt868zq7PhM+BzrfPgiDOms+Jz4PPhM6/z43Ou863z4Igz4TOsc68zq/Osc+CLCDOkc+Az4zPg8+Ezr/Ou86/z4LOnc6xzr3Ov8+NzrvOt8+CIM6zz4HOsc68zrzOsc+Ezq3Osc+CLCDOnc6vzrrOv8+CzqTPg865zr3Ov8+NzrvOt8+CIM68zq3Ou86/z4IuICDOlc+Azr/PgM+EzrnOus+MOiDOlM63zrzOrs+Ez4HOt8+CIM6cz4DOv8+FzrvOsc+Dzq/Ous63z4IsIM6ZzqzPg8+Jzr3Osc+CIM6azr/Phc+Ez4POuc6xzrzPgM6xz4POv8+NzrvOt8+CIM66zrHOuSDOp8+BzrnPg8+Ez4zPhs6/z4HOv8+CIM6dzrnOus6/zrvOv8+NzrvOt8+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_14f0079d08309caa1e34abf811d7ab2b.setContent(i_frame_b8fc656b33b970157042bdca6b74abad);
+            
+        
+
+        marker_e227edefe0eaf5722646220e3b9ed472.bindPopup(popup_14f0079d08309caa1e34abf811d7ab2b)
+        ;
+
+        
+    
+    
+            marker_e227edefe0eaf5722646220e3b9ed472.bindTooltip(
+                `<div>
+                     ΧΑΛΚΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_deab7c68a7ded942f5d5e996316ba6ed = L.marker(
+                [39.5683517, 22.5394868],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_a8ecdad729cfc845b87a56407008b370 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_8b5706a9f68489d728c8bbfd443a7bf6 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Op86RzpvOms6XPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpPOlc6pzqHOk86ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6gzpHOoc6RzpPOqc6TzpfOoyDOms6RzpkgzpXOnM6gzp/Ooc6ZzpHOoyDOkc6TzqHOn86kzpnOms6pzp0gJiDOms6kzpfOnc6fzqTOoc6fzqbOmc6azqnOnSDOoM6hzp/Oqs6fzp3OpM6pzp0gzqfOkc6bzprOl86jIOKAnM6XIM6RzpvOm86XzpvOlc6TzpPOpc6X4oCdIOKAkyDOn868Ls6gLsK7IDxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTA5NjExODg8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOms+Oz4PPhM6xz4IgzqfOsc+EzrbOt866z4nOvc+Dz4TOsc69z4TOr869zr/PhSDPgM+Bz4zOtc60z4HOv8+CLCDOn860z4XPg8+Dzq3Osc+CIM6kzrbOuc6xz4TOts65zr/Pjc67zrfPgiDOsc69z4TOuc+Az4HPjM61zrTPgc6/z4IsIM6UzrfOvM6uz4TPgc63z4IgzprPic+Dz4TOv8+NzrvOt8+CIM+EzrHOvM6vzrHPgiwgzpHPgM+Mz4PPhM6/zrvOv8+Czp3Osc69zr/Pjc67zrfPgiDOs8+BzrHOvM68zrHPhM6tzrHPgiwgzp3Or866zr/Pgs6kz4POuc69zr/Pjc67zrfPgiDOvM6tzrvOv8+CLiAgzpXPgM6/z4DPhM65zrrPjDogzpTOt868zq7PhM+BzrfPgiDOnM+Azr/Phc67zrHPg86vzrrOt8+CLCDOmc6sz4PPic69zrHPgiDOms6/z4XPhM+DzrnOsc68z4DOsc+Dzr/Pjc67zrfPgiDOus6xzrkgzqfPgc65z4PPhM+Mz4bOv8+Bzr/PgiDOnc65zrrOv867zr/Pjc67zrfPgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_a8ecdad729cfc845b87a56407008b370.setContent(i_frame_8b5706a9f68489d728c8bbfd443a7bf6);
+            
+        
+
+        marker_deab7c68a7ded942f5d5e996316ba6ed.bindPopup(popup_a8ecdad729cfc845b87a56407008b370)
+        ;
+
+        
+    
+    
+            marker_deab7c68a7ded942f5d5e996316ba6ed.bindTooltip(
+                `<div>
+                     ΧΑΛΚΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c5bed28c6d0558770f49e081bcce3688 = L.marker(
+                [39.62610249072477, 22.475830671359372],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_8935befc31c631bb1d45987fabbabd47 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_1deb47879d94e34ee4bef7e0c11d1c98 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOmM6VzqPOk86XLc6VzpjOlc6RzqM8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwNTc5OTA0PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly90aGVzZ2kuZ3IvCgrOoM+Bzr/Otc60z4HOv8+COiDOoM6xzr3Osc6zzrnPjs+EzrfPgiDOms6xzrvPhs6/z43Ovc+EzrbOv8+CPGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3d3dy5mYWNlYm9vay5jb20vdHNldHNpbGFzLmRpbWl0cmlzP2xvY2FsZT1lbF9HUiIgdGFyZ2V0PSJfYmxhbmsiPk9wZW4gTGluazwvYT48YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_8935befc31c631bb1d45987fabbabd47.setContent(i_frame_1deb47879d94e34ee4bef7e0c11d1c98);
+            
+        
+
+        marker_c5bed28c6d0558770f49e081bcce3688.bindPopup(popup_8935befc31c631bb1d45987fabbabd47)
+        ;
+
+        
+    
+    
+            marker_c5bed28c6d0558770f49e081bcce3688.bindTooltip(
+                `<div>
+                     ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_324ef2c6c7f80503628d4af59a325fa7 = L.marker(
+                [39.8531808, 22.5561764],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_35377dd2bd95219dd2681f647164d1e6 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_6fef47337b1c149cb21f581c85e9fcc1 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Okc6czqDOlc6bzpHOms6ZzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOnc6Vzp/OoyDOkc6TzqHOn86kzpnOms6fzqMgzqPOpc6dzpXOpM6RzpnOoc6ZzqPOnM6fzqMgzpHOnM6gzpXOm86RzprOmc6pzp0g4oCTIM6fzrwuzqAuPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5NTA5MzQyOTxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IM6gz4HPjM61zrTPgc6/z4I6IM6Vz4XOuM+NzrzOuc6/z4IgzprOsc62zrHOvc+EzrbOrs+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_35377dd2bd95219dd2681f647164d1e6.setContent(i_frame_6fef47337b1c149cb21f581c85e9fcc1);
+            
+        
+
+        marker_324ef2c6c7f80503628d4af59a325fa7.bindPopup(popup_35377dd2bd95219dd2681f647164d1e6)
+        ;
+
+        
+    
+    
+            marker_324ef2c6c7f80503628d4af59a325fa7.bindTooltip(
+                `<div>
+                     ΑΜΠΕΛΑΚΙΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_96925f1ca7440d10f48cdb1ce7301eaf = L.marker(
+                [39.75855986276198, 22.374344752233625],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_6c17a8a770ad4d1c72eaccc4c22b8f24 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_90781842b391ddf1ce2f14c8f7d7750d = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oks6hzqXOn86kzp/OoM6fzqM8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn868Ls6gLiDOkc6TzqHOn86kzpnOms6VzqMgzpXOoM6ZzqfOlc6ZzqHOl86jzpXOmc6jIM6gzpHOoc6RzpPOqc6TzpfOoyDOkc6ZzpPOn86gzqHOn86SzpXOmc6fzqUgzpPOkc6bzpHOms6kzp/OoyDOmS7Omi7OlS48YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTg0NjA5MDM1PGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_6c17a8a770ad4d1c72eaccc4c22b8f24.setContent(i_frame_90781842b391ddf1ce2f14c8f7d7750d);
+            
+        
+
+        marker_96925f1ca7440d10f48cdb1ce7301eaf.bindPopup(popup_6c17a8a770ad4d1c72eaccc4c22b8f24)
+        ;
+
+        
+    
+    
+            marker_96925f1ca7440d10f48cdb1ce7301eaf.bindTooltip(
+                `<div>
+                     ΒΡΥΟΤΟΠΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_713a563542b7d136317a8c381c4c1e18 = L.marker(
+                [39.2935508, 22.3841132],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_5e15d825878ca2ec5ce6b1905a559121 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_dabaf97d7146a91a8f1201e8db15e18c = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzqHOo86RzpvOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzrwuzqAuIM6jzpnOpM6XzqHOqc6dIM6RzpPOoc6fzqTOmc6azp/OpSDOo86lzp3Olc6kzpHOmc6hzpnOo86czp/OpSDOlM6XzpzOl86kzqHOmc6RzprOqc6dIM6mzpHOoc6jzpHOm86pzp08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTgyNjEwNDAwPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_5e15d825878ca2ec5ce6b1905a559121.setContent(i_frame_dabaf97d7146a91a8f1201e8db15e18c);
+            
+        
+
+        marker_713a563542b7d136317a8c381c4c1e18.bindPopup(popup_5e15d825878ca2ec5ce6b1905a559121)
+        ;
+
+        
+    
+    
+            marker_713a563542b7d136317a8c381c4c1e18.bindTooltip(
+                `<div>
+                     ΦΑΡΣΑΛΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3a675255260f7edaa44880ba35c0e77b = L.marker(
+                [39.5683517, 22.5394868],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_764eab00b4018c72310982006642c41e = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_c70817881704618fd2a5e3a0a5869c27 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Op86RzpvOms6XPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzpEuzqMuIOKAnCBHUkFQRSBURUFNIOKAnTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5ODMxOTE5MTc8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bz4zOtc60z4HOv8+COiDOlM63zrzOrs+Ez4HOt8+CIM6azr/Ous66zrnOvc6/z43Ou863z4I8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_764eab00b4018c72310982006642c41e.setContent(i_frame_c70817881704618fd2a5e3a0a5869c27);
+            
+        
+
+        marker_3a675255260f7edaa44880ba35c0e77b.bindPopup(popup_764eab00b4018c72310982006642c41e)
+        ;
+
+        
+    
+    
+            marker_3a675255260f7edaa44880ba35c0e77b.bindTooltip(
+                `<div>
+                     ΧΑΛΚΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_bf5603c67bbe1438c2036757301642d4 = L.marker(
+                [39.70678837910343, 22.77467284046753],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_9616ac3995f453bf85db60e223bc68d1 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_618109050ab5b45f61b750815588cc8e = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij4xIM6nzpvOnCDOkc6TzpnOkc6jLc6RzpPOmc6fzprOkc6czqDOn86lPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzpEuzqMuIOKAnM6fIM6azpnOo86jzpHOks6fzqPigJ08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDk0MDIyMjYxPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gzqDPgc6tzr/OtM+Bzr/PgjogzpPOuc+Oz4HOs86/z4IgzpbOrc65zrrOv8+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_9616ac3995f453bf85db60e223bc68d1.setContent(i_frame_618109050ab5b45f61b750815588cc8e);
+            
+        
+
+        marker_bf5603c67bbe1438c2036757301642d4.bindPopup(popup_9616ac3995f453bf85db60e223bc68d1)
+        ;
+
+        
+    
+    
+            marker_bf5603c67bbe1438c2036757301642d4.bindTooltip(
+                `<div>
+                     1 ΧΛΜ ΑΓΙΑΣ-ΑΓΙΟΚΑΜΠΟΥ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_034d3a43caafe787d75d0001112b59ac = L.marker(
+                [39.69191752255938, 22.70701496828435],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_c93d54df873b2839155b81063a659eca = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_2e4cc5e2c315eb3deba7b054518e3dd3 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij4yz4fOu868IM6TzpXOoc6RzprOkc6hzpktzpHOk86ZzpHOozwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6RLs6jLiDigJzOn86hzpXOmc6dzpHigJ0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDk0MDQxMTczPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly93d3cub3JpbmEuZ3IvZWwvP3V0bV9zb3VyY2U9Y2hhdGdwdC5jb20gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgzqDPgc+MzrXOtM+Bzr/PgjogzpHOvc+Ez47Ovc63z4IgzqTPg865zqzPgc6xz4IgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_c93d54df873b2839155b81063a659eca.setContent(i_frame_2e4cc5e2c315eb3deba7b054518e3dd3);
+            
+        
+
+        marker_034d3a43caafe787d75d0001112b59ac.bindPopup(popup_c93d54df873b2839155b81063a659eca)
+        ;
+
+        
+    
+    
+            marker_034d3a43caafe787d75d0001112b59ac.bindTooltip(
+                `<div>
+                     2χλμ ΓΕΡΑΚΑΡΙ-ΑΓΙΑΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e15f2ab225352bbf898a0c3da89debae = L.marker(
+                [39.74517754965165, 22.336978760438136],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_c3fd0d0fec44266c3cf91079e2e63cbc = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_a76c10586074c9a886e38fc878c313e1 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij4xzqfOm86cIM6VzqDOkc6hzqcuzp/OlM6fzqUgzpHOnM6gzpXOm86pzp3OkSDOpM6lzqHOnc6RzpLOn86lPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzpLOkc6czpLOkc6azpnOn86lIOKAnM6RzpPOoc6fzqTOmc6azpXOoyDOlc6gzpnOp86VzpnOoc6XzqPOlc6ZzqMgzpHOnM6gzpXOm86pzp3OkSDOkeKAmSDOmS7Omi7OlTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5NzE1NDE1ODgtIDY5NzY0MzMxMjA8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_c3fd0d0fec44266c3cf91079e2e63cbc.setContent(i_frame_a76c10586074c9a886e38fc878c313e1);
+            
+        
+
+        marker_e15f2ab225352bbf898a0c3da89debae.bindPopup(popup_c3fd0d0fec44266c3cf91079e2e63cbc)
+        ;
+
+        
+    
+    
+            marker_e15f2ab225352bbf898a0c3da89debae.bindTooltip(
+                `<div>
+                     1ΧΛΜ ΕΠΑΡΧ.ΟΔΟΥ ΑΜΠΕΛΩΝΑ ΤΥΡΝΑΒΟΥ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ebd09c40ea618cb494eb572bb9976313 = L.marker(
+                [39.7207091, 22.3971905],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_23563b3bcce3644570dfe6e3c2f5e60c = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_2b31b361fe4b0909a9bf2723a84b9883 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzpvOkc6dzpc8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOks6RzpzOks6RzprOmc6fzqUgzpHOk86hzp/OpM6ZzprOlc6jIM6VzqDOmc6nzpXOmc6hzpfOo86VzpnOoyDOps6RzpvOkc6dzpfOoyDOkeKAmSDOmS7Omi7OlS48YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTc4NDI0NDI5PGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_23563b3bcce3644570dfe6e3c2f5e60c.setContent(i_frame_2b31b361fe4b0909a9bf2723a84b9883);
+            
+        
+
+        marker_ebd09c40ea618cb494eb572bb9976313.bindPopup(popup_23563b3bcce3644570dfe6e3c2f5e60c)
+        ;
+
+        
+    
+    
+            marker_ebd09c40ea618cb494eb572bb9976313.bindTooltip(
+                `<div>
+                     ΦΑΛΑΝΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ee784fba373e3d307430c09eb0e895af = L.marker(
+                [39.628675, 22.3982227],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_7d0b4d19645a2e06fc11ba9fd4afce9a = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_fee6a9ebda5d36adb6a57ffdb4af83be = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOks6RzpzOks6RzprOn86jIM6RLs6jLiDOm86RzqHOmc6jzpHOmc6pzp0gzpHOk86hzp/OpM6pzp0g4oCczpcgzp3Olc6RIM6Vzp3Oqc6jzpfigJ08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwNjE3MTA0PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gzqDPgc+MzrXOtM+Bzr/PgjogzqfPgc6uz4PPhM6/z4IgzqPOuc60zrXPgc+Mz4DOv8+FzrvOv8+CID8/Pz8/PGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3d3dy5mYWNlYm9vay5jb20vdHNldHNpbGFzLmRpbWl0cmlzP2xvY2FsZT1lbF9HUiIgdGFyZ2V0PSJfYmxhbmsiPk9wZW4gTGluazwvYT48YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_7d0b4d19645a2e06fc11ba9fd4afce9a.setContent(i_frame_fee6a9ebda5d36adb6a57ffdb4af83be);
+            
+        
+
+        marker_ee784fba373e3d307430c09eb0e895af.bindPopup(popup_7d0b4d19645a2e06fc11ba9fd4afce9a)
+        ;
+
+        
+    
+    
+            marker_ee784fba373e3d307430c09eb0e895af.bindTooltip(
+                `<div>
+                     ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2aca53e7dbc615ecbe2bcfed283b8238 = L.marker(
+                [39.62106098280709, 22.535637993758204],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_0fa375001272add473340dbca93ebaca = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_49338917bd9a23e6df02e998958c0b4d = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6bzpHOpM6lzprOkc6czqDOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzpLOkc6czpLOkc6azp/OoyDOkS7Ooy4gzqDOm86RzqTOpc6azpHOnM6gzp/OpTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTA5NzE5MDc8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bz4zOtc60z4HOv8+COiDOk865zqzOvc69zrfPgiDOms6/z4XOus6/z43PhM+DzrfPgiA8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_0fa375001272add473340dbca93ebaca.setContent(i_frame_49338917bd9a23e6df02e998958c0b4d);
+            
+        
+
+        marker_2aca53e7dbc615ecbe2bcfed283b8238.bindPopup(popup_0fa375001272add473340dbca93ebaca)
+        ;
+
+        
+    
+    
+            marker_2aca53e7dbc615ecbe2bcfed283b8238.bindTooltip(
+                `<div>
+                     ΠΛΑΤΥΚΑΜΠΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1ace8b16a25ba7e9e2d08142ea075cd3 = L.marker(
+                [39.218797, 22.406204],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_78dadeed07ec2e20a1d0b542fac4bf37 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_8b53f0133058c0cba858d7ec69cf052c = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzqPOpM6hzpHOms6ZIM6dzpHOoc6YzpHOms6Zzp/OpTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6SzpHOnM6SzpHOms6fzqMgzprOkc6jzqTOoc6RzprOmSDOmS7Omi7OlS48YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTg0NjA5MDM1PGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_78dadeed07ec2e20a1d0b542fac4bf37.setContent(i_frame_8b53f0133058c0cba858d7ec69cf052c);
+            
+        
+
+        marker_1ace8b16a25ba7e9e2d08142ea075cd3.bindPopup(popup_78dadeed07ec2e20a1d0b542fac4bf37)
+        ;
+
+        
+    
+    
+            marker_1ace8b16a25ba7e9e2d08142ea075cd3.bindTooltip(
+                `<div>
+                     ΚΑΣΤΡΑΚΙ ΝΑΡΘΑΚΙΟΥ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_713321155a21ecba92b9fff01317608c = L.marker(
+                [39.628675, 22.3982227],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_5667e382a644d77cbe650f6e9ee76314 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_82891757b62c91baef7dce0539215c7d = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOks6Zzp/OnM6XzqfOkc6dzpnOms6XzqMgzqTOn86czpHOpM6RzqMgzpEuzqMuIM6bzpHOoc6ZzqPOkc6ZzqnOnSDOkc6TzqHOn86kzqnOnSDigJzOlyDOnc6VzpEgzpXOnc6pzqPOl+KAnTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0MTA2MTcxMDQ8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiDOoM+Bz4zOtc60z4HOv8+COiDOp8+Bzq7Pg8+Ezr/PgiDOo865zrTOtc+Bz4zPgM6/z4XOu86/z4IgPz8/Pz8/PGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3d3dy5mYWNlYm9vay5jb20vdHNldHNpbGFzLmRpbWl0cmlzP2xvY2FsZT1lbF9HUiIgdGFyZ2V0PSJfYmxhbmsiPk9wZW4gTGluazwvYT48YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_5667e382a644d77cbe650f6e9ee76314.setContent(i_frame_82891757b62c91baef7dce0539215c7d);
+            
+        
+
+        marker_713321155a21ecba92b9fff01317608c.bindPopup(popup_5667e382a644d77cbe650f6e9ee76314)
+        ;
+
+        
+    
+    
+            marker_713321155a21ecba92b9fff01317608c.bindTooltip(
+                `<div>
+                     ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d5e6d3437b40f32f9f4f56e15e2afa40 = L.marker(
+                [39.4343889, 22.2977033],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_65e079ffc631c4dcdc3b4f58c6e1c663 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_12d12593d0061c5cbc4c799d93d73a91 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OqM6lzqfOmc6azp8gzpvOkc6hzpnOo86RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzp/Oo86gzqHOmc6pzp0g4oCczpHOk86hzp/OpM6ZzprOlc6jIM6VzqDOmc6nzpXOmc6hzpfOo86VzpnOoyDOqM6lzqfOmc6azp/OpSDOkeKAmSDOmS7Omi7OlS7igJ3CuyA8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTQ4NzU4ODA0LTY5NDg3NTg4MDM8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_65e079ffc631c4dcdc3b4f58c6e1c663.setContent(i_frame_12d12593d0061c5cbc4c799d93d73a91);
+            
+        
+
+        marker_d5e6d3437b40f32f9f4f56e15e2afa40.bindPopup(popup_65e079ffc631c4dcdc3b4f58c6e1c663)
+        ;
+
+        
+    
+    
+            marker_d5e6d3437b40f32f9f4f56e15e2afa40.bindTooltip(
+                `<div>
+                     ΨΥΧΙΚΟ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ff3ab3588aa4fbea97f763cb6b18c41b = L.marker(
+                [39.62106098280709, 22.535637993758204],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_861e9370811e93f2f92150921c3950d0 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_eb1567fb47e7d4e97cdfdc2a4f7fc430 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6bzpHOpM6lzprOkc6czqDOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzp/Oo86gzqHOmc6pzp0gzpEuzqMuIM6gzpvOkc6kzqXOms6RzpzOoM6fzqU8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwOTcxOTA3PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gICAgIM6gz4HPjM61zrTPgc6/z4I6IM6nz4HOuc+Dz4TOv860zr/Pjc67zr/PhSDOms+Jzr3Pg8+EzrHOvc+Ezq/Ovc6/z4IgICAgICAgICAgPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_861e9370811e93f2f92150921c3950d0.setContent(i_frame_eb1567fb47e7d4e97cdfdc2a4f7fc430);
+            
+        
+
+        marker_ff3ab3588aa4fbea97f763cb6b18c41b.bindPopup(popup_861e9370811e93f2f92150921c3950d0)
+        ;
+
+        
+    
+    
+            marker_ff3ab3588aa4fbea97f763cb6b18c41b.bindTooltip(
+                `<div>
+                     ΠΛΑΤΥΚΑΜΠΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0980e22f2105ca2a5225e68d1d5b1c1e = L.marker(
+                [39.3501784, 22.4066574],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_21fc4e8f0861873586dede589da80a46 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_ce5b4c840d33a3c0a4683480bdaafd57 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOn86jzqDOoc6ZzqnOnSDOmM6VzqPOpM6fJy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMTExNjIwNTxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd3d3LnRoZXNzdG8uZ3IvCgrOoM+Bz4zOtc60z4HOv8+COiDOp8+BzrnPg8+Ez4zOtM6/z4XOu86/z4IgzqPOv8+FzrvOuc+Oz4TOt8+CPGJyPjxzdHJvbmc+VVJMOjwvc3Ryb25nPiA8YSBocmVmPSJodHRwczovL3d3dy5mYWNlYm9vay5jb20vdHNldHNpbGFzLmRpbWl0cmlzP2xvY2FsZT1lbF9HUiIgdGFyZ2V0PSJfYmxhbmsiPk9wZW4gTGluazwvYT48YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_21fc4e8f0861873586dede589da80a46.setContent(i_frame_ce5b4c840d33a3c0a4683480bdaafd57);
+            
+        
+
+        marker_0980e22f2105ca2a5225e68d1d5b1c1e.bindPopup(popup_21fc4e8f0861873586dede589da80a46)
+        ;
+
+        
+    
+    
+            marker_0980e22f2105ca2a5225e68d1d5b1c1e.bindTooltip(
+                `<div>
+                     ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4b94913e56010e7a326e84cc0b6a433a = L.marker(
+                [39.7472068, 22.3626652],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_43c85a288f459d5261dae7dc3edea3a2 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_a3cc92ebbb8fd99d7d5e349865a32c98 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Okc6czqDOlc6bzqnOnc6RzqMgPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzqHOn86UzpHOms6Zzp3On86lLc6SzpXOoc6ZzprOn86azp/OpS3Okc6nzpvOkc6UzpnOn86lIM6RzpzOoM6VzpvOqc6dzpE8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTQ0OTk3MzcyPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_43c85a288f459d5261dae7dc3edea3a2.setContent(i_frame_a3cc92ebbb8fd99d7d5e349865a32c98);
+            
+        
+
+        marker_4b94913e56010e7a326e84cc0b6a433a.bindPopup(popup_43c85a288f459d5261dae7dc3edea3a2)
+        ;
+
+        
+    
+    
+            marker_4b94913e56010e7a326e84cc0b6a433a.bindTooltip(
+                `<div>
+                     ΑΜΠΕΛΩΝΑΣ 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_528ffd8913b6aa25cbd79fc5bdb20726 = L.marker(
+                [39.74517754965165, 22.336978760438136],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_63941f1fa817ca5c88a30933aa895601 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_2d4d98b063fd7a3b8d6d1082a0a46d7d = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij4xIM+HzrvOvCDOn86Uzp/OpSDOkc6czqDOlc6bzqnOnc6RLc6kzqXOoc6dzpHOks6fzqU8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOo86ZzqTOl86hzqnOnSDigJwgzpHOk86hzp/OpM6ZzprOlc6jIM6VzqDOmc6nzpXOmc6hzpfOo86VzpnOoyDOkc6czqDOlc6bzqnOnc6RIM6S4oCZIM6ZLs6aLs6VLuKAnTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5NzE1NDE1ODgtNjk3NjQzMzEyMDxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_63941f1fa817ca5c88a30933aa895601.setContent(i_frame_2d4d98b063fd7a3b8d6d1082a0a46d7d);
+            
+        
+
+        marker_528ffd8913b6aa25cbd79fc5bdb20726.bindPopup(popup_63941f1fa817ca5c88a30933aa895601)
+        ;
+
+        
+    
+    
+            marker_528ffd8913b6aa25cbd79fc5bdb20726.bindTooltip(
+                `<div>
+                     1 χλμ ΟΔΟΥ ΑΜΠΕΛΩΝΑ-ΤΥΡΝΑΒΟΥ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fb75258d3488ef975bfb57585d1a9644 = L.marker(
+                [39.4485233, 22.535665],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_0c22336b26ffa75fa047903463f7a1fe = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_bb0c29073877d876a0a865eb324803ca = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzpvOnyDOnc6VzqHOnyDOm86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOo86ZzqTOl86hzqnOnSDigJwgzpHOk86hzp/OpM6ZzprOlc6jIM6VzqDOmc6nzpXOmc6hzpfOo86VzpnOoyDOms6RzpvOn86lIM6dzpXOoc6fzqUgzpHigJkgzpkuzpouzpUu4oCdPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjkzNzI1NTQ1NDxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_0c22336b26ffa75fa047903463f7a1fe.setContent(i_frame_bb0c29073877d876a0a865eb324803ca);
+            
+        
+
+        marker_fb75258d3488ef975bfb57585d1a9644.bindPopup(popup_0c22336b26ffa75fa047903463f7a1fe)
+        ;
+
+        
+    
+    
+            marker_fb75258d3488ef975bfb57585d1a9644.bindTooltip(
+                `<div>
+                     ΚΑΛΟ ΝΕΡΟ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_55a2ec3a259b70048c564a5c453bc7b1 = L.marker(
+                [39.614918, 22.2600778],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_7a4b8d60c87042e9e512d6b40f0cc58d = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_ed0c16eea50f617aa8acffc12266f89c = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OnM6Rzp3OlM6hzpEgzpvOkc6hzpnOo86RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzqPOmc6kzpfOoc6pzp0g4oCcIM6RzpPOoc6fzqTOmc6azpXOoyDOlc6gzpnOp86VzpnOoc6XzqPOlc6ZzqMgzpzOkc6dzpTOoc6RzqMgzpvOkc6hzpnOo86RzqMgzpHigJkgzpkuzpouzpUu4oCdPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk3MTU0MTU4OC02OTQ5MDc3MzgzPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_7a4b8d60c87042e9e512d6b40f0cc58d.setContent(i_frame_ed0c16eea50f617aa8acffc12266f89c);
+            
+        
+
+        marker_55a2ec3a259b70048c564a5c453bc7b1.bindPopup(popup_7a4b8d60c87042e9e512d6b40f0cc58d)
+        ;
+
+        
+    
+    
+            marker_55a2ec3a259b70048c564a5c453bc7b1.bindTooltip(
+                `<div>
+                     ΜΑΝΔΡΑ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2b4223407c08f04236c2cad3d7d15103 = L.marker(
+                [40.028795717160605, 22.07525786076052],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ffe311792dc5434f436d27616431700e = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_6dfe916c80b97ebc1fd5853d7a938da2 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OnM6XzpvOlc6RIM6jzpHOoc6Rzp3OpM6RzqDOn86hzp/OpTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6jzpnOpM6XzqHOqc6dIOKAnCDOkc6TzqHOn86kzpnOms6VzqMgzpXOoM6ZzqfOlc6ZzqHOl86jzpXOmc6jIM6jzpHOoc6Rzp3OpM6RzqDOn86hzp/OpSDOkeKAmSDOmS7Omi7OlS7igJ08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTcxNTQxNTg4LTY5NzQ3NDAzNzM8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ffe311792dc5434f436d27616431700e.setContent(i_frame_6dfe916c80b97ebc1fd5853d7a938da2);
+            
+        
+
+        marker_2b4223407c08f04236c2cad3d7d15103.bindPopup(popup_ffe311792dc5434f436d27616431700e)
+        ;
+
+        
+    
+    
+            marker_2b4223407c08f04236c2cad3d7d15103.bindTooltip(
+                `<div>
+                     ΜΗΛΕΑ ΣΑΡΑΝΤΑΠΟΡΟΥ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f5646c0479e5c703d413b6d7d05e6ec2 = L.marker(
+                [39.4635726, 22.4481582],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ed13c795ec778adc7504ccb8f8521b5d = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_442fc33d804c322df2b5dc5c166f0b9a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ols6RzqDOoM6VzpnOnzwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6jzpnOpM6XzqHOqc6dIOKAnCDOkc6TzqHOn86kzpnOms6VzqMgzpXOoM6ZzqfOlc6ZzqHOl86jzpXOmc6jIM6mzpHOoc6jzpHOm86pzp0gzpHigJkgzpkuzpouzpU8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTcyNzE1NTQ2PGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ed13c795ec778adc7504ccb8f8521b5d.setContent(i_frame_442fc33d804c322df2b5dc5c166f0b9a);
+            
+        
+
+        marker_f5646c0479e5c703d413b6d7d05e6ec2.bindPopup(popup_ed13c795ec778adc7504ccb8f8521b5d)
+        ;
+
+        
+    
+    
+            marker_f5646c0479e5c703d413b6d7d05e6ec2.bindTooltip(
+                `<div>
+                     ΖΑΠΠΕΙΟ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2fa3d2b9004f48461a76f20518bb275f = L.marker(
+                [39.4343889, 22.2977033],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_a3e3b56fba41334e1e09a5ed9eff7ed1 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_036d4bde1db3f549ed59a968a6a99ff3 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OqM6lzqfOmc6azp8gzpvOkc6hzpnOo86RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzqPOmc6kzpfOoc6pzp0g4oCcIM6RzpPOoc6fzqTOmc6azpXOoyDOlc6gzpnOp86VzpnOoc6XzqPOlc6ZzqMgzqjOpc6nzpnOms6fzqUgzpHigJkgzpkuzpouzpUu4oCdPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk0ODc1ODgwNC02OTQ4NzU4ODAzPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_a3e3b56fba41334e1e09a5ed9eff7ed1.setContent(i_frame_036d4bde1db3f549ed59a968a6a99ff3);
+            
+        
+
+        marker_2fa3d2b9004f48461a76f20518bb275f.bindPopup(popup_a3e3b56fba41334e1e09a5ed9eff7ed1)
+        ;
+
+        
+    
+    
+            marker_2fa3d2b9004f48461a76f20518bb275f.bindTooltip(
+                `<div>
+                     ΨΥΧΙΚΟ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3fe9df962241ec125c9bcbe2e36310b5 = L.marker(
+                [39.4635726, 22.4481582],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_5765743fdaae3b1b638f1ecd7f1772d0 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_9ac24cea4e5cb39d4689252c87aa7d71 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ols6RzqDOoM6VzpnOnzwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6jzpnOpM6XzqHOqc6dIOKAnM6RzpPOoc6fzqTOmc6azpXOoyDOlc6gzpnOp86VzpnOoc6XzqPOlc6ZzqMgzpbOkc6gzqDOlc6Zzp/OpSDOkeKAmSDOmS7Omi7OlS7igJ08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTcxNTQxNTg4LTY5NzMwMjUwMDk8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_5765743fdaae3b1b638f1ecd7f1772d0.setContent(i_frame_9ac24cea4e5cb39d4689252c87aa7d71);
+            
+        
+
+        marker_3fe9df962241ec125c9bcbe2e36310b5.bindPopup(popup_5765743fdaae3b1b638f1ecd7f1772d0)
+        ;
+
+        
+    
+    
+            marker_3fe9df962241ec125c9bcbe2e36310b5.bindTooltip(
+                `<div>
+                     ΖΑΠΠΕΙΟ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c3ed515729d8e4a7296afc30856bc69f = L.marker(
+                [39.4450012, 22.3561996],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_336bf3bca1ab7a774e4b6a8f56a2253b = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_e4c99e01504985150868d00351757312 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6lzqDOkc6hzpnOo86jzp/OoyDOm86RzqHOmc6jzpE8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOo86ZzqTOl86hzqnOnSDigJzOkc6TzqHOn86kzpnOms6VzqMgzpXOoM6ZzqfOlc6ZzqHOl86jzpXOmc6jIM6azqXOoM6RzqHOmc6jzqPOn86lIM6R4oCZIM6ZLs6aLs6VLuKAncK7IDxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5NzE1NDE1ODgtNjkzMjU4OTE4Njxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_336bf3bca1ab7a774e4b6a8f56a2253b.setContent(i_frame_e4c99e01504985150868d00351757312);
+            
+        
+
+        marker_c3ed515729d8e4a7296afc30856bc69f.bindPopup(popup_336bf3bca1ab7a774e4b6a8f56a2253b)
+        ;
+
+        
+    
+    
+            marker_c3ed515729d8e4a7296afc30856bc69f.bindTooltip(
+                `<div>
+                     ΚΥΠΑΡΙΣΣΟΣ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_68f8f16a862513bbb190bb8838862c45 = L.marker(
+                [39.5568584, 22.6441998],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_ffb8c943cf1848c8680aeccf4db5fd8b = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_2f29004c9679f3da2a8f0a92f24c030d = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OnM6VzpvOmc6jzqPOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6jzpnOpM6XzqHOqc6dIOKAnM6RzpPOoc6fzqTOmc6azpXOoyDOlc6gzpnOp86VzpnOoc6XzqPOlc6ZzqMgzpzOlc6bzpnOo86jzpHOoyDOkeKAmSDOmS7Omi7OlS7igJ08YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiA2OTQ0NjQ1NzgwPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_ffb8c943cf1848c8680aeccf4db5fd8b.setContent(i_frame_2f29004c9679f3da2a8f0a92f24c030d);
+            
+        
+
+        marker_68f8f16a862513bbb190bb8838862c45.bindPopup(popup_ffb8c943cf1848c8680aeccf4db5fd8b)
+        ;
+
+        
+    
+    
+            marker_68f8f16a862513bbb190bb8838862c45.bindTooltip(
+                `<div>
+                     ΜΕΛΙΣΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_db964f2e5c901d50a1fc10413ea16b1c = L.marker(
+                [39.7207091, 22.3971905],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_f60105d30c2e0523268b35bf3a909cb6 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_a72e2a65b28a87c8652c4bcb7e40bfa2 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzpvOkc6dzpc8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOo86ZzqTOl86hzqnOnSDigJzOkc6TzqHOn86kzpnOms6VzqMgzpXOoM6ZzqfOlc6ZzqHOl86jzpXOmc6jIM6mzpHOm86Rzp3Ol86jIM6S4oCZIM6ZLs6aLs6VPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk3MTU0MTU4ODxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_f60105d30c2e0523268b35bf3a909cb6.setContent(i_frame_a72e2a65b28a87c8652c4bcb7e40bfa2);
+            
+        
+
+        marker_db964f2e5c901d50a1fc10413ea16b1c.bindPopup(popup_f60105d30c2e0523268b35bf3a909cb6)
+        ;
+
+        
+    
+    
+            marker_db964f2e5c901d50a1fc10413ea16b1c.bindTooltip(
+                `<div>
+                     ΦΑΛΑΝΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_600e20b5456877ec62e4ba1bb70b93a0 = L.marker(
+                [39.62106098280709, 22.535637993758204],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_59602b2d5fa070baa44d12e72fc9a8ce = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_057465d41eccccb7e4e672cfcac845d8 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6bzpHOpM6lzprOkc6czqDOn86jIM6bzpHOoc6ZzqPOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6fzpzOkc6UzpEgzqDOkc6hzpHOk86pzpPOqc6dIM6jzpnOpM6XzqHOqc6dIM6RLs6jLiDOoM6bzpHOpM6lzprOkc6czqDOn86lPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQxMDk3MTkwNzxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_59602b2d5fa070baa44d12e72fc9a8ce.setContent(i_frame_057465d41eccccb7e4e672cfcac845d8);
+            
+        
+
+        marker_600e20b5456877ec62e4ba1bb70b93a0.bindPopup(popup_59602b2d5fa070baa44d12e72fc9a8ce)
+        ;
+
+        
+    
+    
+            marker_600e20b5456877ec62e4ba1bb70b93a0.bindTooltip(
+                `<div>
+                     ΠΛΑΤΥΚΑΜΠΟΣ ΛΑΡΙΣΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f9d862dacd7c4ff10b73484269f3626e = L.marker(
+                [39.7207091, 22.3971905],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_d48d3ea58b9ce6b0041421228d2633cd = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_96d863e5f56d3ae8d7536e96fe7e5877 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzpvOkc6dzpc8L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOo86ZzqTOl86hzqnOnSDOkc6TzqHOn86kzpnOms6VzqMgzpXOoM6ZzqfOlc6ZzqHOl86jzpXOmc6jIM6mzpHOm86Rzp3Ol86jIM6R4oCZIM6ZLs6aLs6VLuKAnTxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5Nzg0MjQ0Mjk8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_d48d3ea58b9ce6b0041421228d2633cd.setContent(i_frame_96d863e5f56d3ae8d7536e96fe7e5877);
+            
+        
+
+        marker_f9d862dacd7c4ff10b73484269f3626e.bindPopup(popup_d48d3ea58b9ce6b0041421228d2633cd)
+        ;
+
+        
+    
+    
+            marker_f9d862dacd7c4ff10b73484269f3626e.bindTooltip(
+                `<div>
+                     ΦΑΛΑΝΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4b2c47f2ae447654ee9f80d598ae2f8f = L.marker(
+                [39.26183073644224, 22.51797319816373],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_37e8b6a44b951c7a061ffb3eabd5d20a = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_84e948c2afd9f6dcd90b31cd938e87f1 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Oms6RzqPOpM6hzpHOms6ZIM6mzpHOoc6jzpHOm86pzp08L2g0PgogICAgICAgIDxkaXY+PHN0cm9uZz7Olc6gzqnOnc6lzpzOmc6ROjwvc3Ryb25nPiDOn86czpHOlM6RIM6gzpHOoc6RzpPOqc6TzqnOnSDOo86ZzqTOl86hzqnOnSDOms6fzqXOms6bzp/OnM6gzpHOo86ZIM6ZLs6aLs6VLjxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDY5ODQ2MDkwMzU8YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_37e8b6a44b951c7a061ffb3eabd5d20a.setContent(i_frame_84e948c2afd9f6dcd90b31cd938e87f1);
+            
+        
+
+        marker_4b2c47f2ae447654ee9f80d598ae2f8f.bindPopup(popup_37e8b6a44b951c7a061ffb3eabd5d20a)
+        ;
+
+        
+    
+    
+            marker_4b2c47f2ae447654ee9f80d598ae2f8f.bindTooltip(
+                `<div>
+                     ΚΑΣΤΡΑΚΙ ΦΑΡΣΑΛΩΝ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1fab5a85421251f7840ca7f83eeca9e7 = L.marker(
+                [39.62106098280709, 22.535637993758204],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_1debf64e9f3e081b982c1ee1f6cfa38f = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_812f21b6d52c6cf2cf051ce5afbf7212 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OoM6bzpHOpM6lzprOkc6czqDOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzp/OnM6RzpTOkSDOoM6RzqHOkc6TzqnOk86pzp0gzqPOms6fzqHOlM6fzqUgzpEuzqMuIM6gzpvOkc6kzqXOms6RzpzOoM6fzqU8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDEwOTcxOTA3PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gzqDPgc+MzrXOtM+Bzr/PgjogzpPOuc6szr3Ovc63z4IgzprOv8+FzrrOv8+Nz4TPg863z4IgPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_1debf64e9f3e081b982c1ee1f6cfa38f.setContent(i_frame_812f21b6d52c6cf2cf051ce5afbf7212);
+            
+        
+
+        marker_1fab5a85421251f7840ca7f83eeca9e7.bindPopup(popup_1debf64e9f3e081b982c1ee1f6cfa38f)
+        ;
+
+        
+    
+    
+            marker_1fab5a85421251f7840ca7f83eeca9e7.bindTooltip(
+                `<div>
+                     ΠΛΑΤΥΚΑΜΠΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3ce4e31695eed75ade34ee8d25718682 = L.marker(
+                [39.8929203, 22.1885348],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_eb2b5b70755f01d4fb34d4cbdb351aaa = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_bfa5756eb635dee6930c994e5c1bc929 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6bzpHOo86jzp/Onc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzqPOpc6dzpXOpM6RzpnOoc6ZzqPOnM6fzqMgzpHOmc6Tzp/OoM6hzp/Oks6RzqTOn86kzqHOn86mzqnOnSAgzpXOm86RzqPOo86fzp3Okc6jICLOk86szrvOsSDOlc67zqzPgs+CIiDigJMgzp8uzqAuLc6VzpjOlc6RzqM8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDkzMDI1NjUzPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly9nYWxhZWxhc3MuZ3IvCgrOoM+Bz4zOtc60z4HOv8+COiDOk865z47Pgc6zzr/PgiDOnM63zrvOuc+Ozr3Ot8+CPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_eb2b5b70755f01d4fb34d4cbdb351aaa.setContent(i_frame_bfa5756eb635dee6930c994e5c1bc929);
+            
+        
+
+        marker_3ce4e31695eed75ade34ee8d25718682.bindPopup(popup_eb2b5b70755f01d4fb34d4cbdb351aaa)
+        ;
+
+        
+    
+    
+            marker_3ce4e31695eed75ade34ee8d25718682.bindTooltip(
+                `<div>
+                     ΕΛΑΣΣΟΝΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_215b8e82cbb456140aad0c54c9f61d29 = L.marker(
+                [39.73317383010319, 22.3584213061534],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_0addcfd48c27c978bc86d541ef950087 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_416c239ceb2dc2328e9e53a9ee9434ea = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Okc6czqDOlc6bzqnOnc6RzqMgPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6UzpXOnc6UzqHOn86azp/OnM6ZzprOn86jIM6azqTOl86dzp/OpM6hzp/Ops6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6RzpzOoM6VzpvOqc6dzpEgzqPOpc6dzqDOlS3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gMjQ5MiAwMzIzMzMgPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly9hc2FtcGVsb25hLmdyLwrOoM+Bz4zOtc60z4HOv8+CICDOms6fzqHOn86SzpXOo86XzqMgzpHOo86kzpXOoc6Zzp/OoyAgICAgzpHOvc+EzrnPgM+Bz4zOtc60z4HOv8+CICDOpM6jzpHOoM6hzpHOm86XzqMgzpPOlc6pzqHOk86Zzp/OoyAgICAgzpPOtc69Ls6Tz4HOsc68zrzOsc+Ezq3Osc+CICDOms6RzqHOkc6bzpfOoyDOp86hzpfOo86kzp/OoyAgICAgzqTOsc68zq/Osc+CICDOlM6VzpvOm86XzqMgzpXOpc6jzqTOkc6YzpnOn86jICDOo8+NzrzOss6/z4XOu86/zrkgIM6kzpbOmc6fzqXOps6RzqMgzqPOqc6kzpfOoc6Zzp/OoyAgICAgzprOn86dzqTOo86ZzqnOpM6XzqMgzp3Omc6azp/Om86Rzp/OoyAgICAgzp/Omc6azp/Onc6fzpzOmc6UzpfOoyDOlM6XzpzOl86kzqHOmc6fzqMgICAgIM6Uzp/Opc6azpHOoyDOp86hzqXOo86fzqPOpM6fzpzOn86jICAgICDOms6fzqHOn86SzpXOo86XzqMgzpPOlc6pzqHOk86Zzp/Oozxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_0addcfd48c27c978bc86d541ef950087.setContent(i_frame_416c239ceb2dc2328e9e53a9ee9434ea);
+            
+        
+
+        marker_215b8e82cbb456140aad0c54c9f61d29.bindPopup(popup_0addcfd48c27c978bc86d541ef950087)
+        ;
+
+        
+    
+    
+            marker_215b8e82cbb456140aad0c54c9f61d29.bindTooltip(
+                `<div>
+                     ΑΜΠΕΛΩΝΑΣ 
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e32fbe9cd7d944ce46effaae6ab35eb6 = L.marker(
+                [39.72979085565382, 22.29850107843328],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_4b1b90191df7256823d852c48f438b22 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_a809ad7ca6468ba57cbf3041b1a0ebbe = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OpM6lzqHOnc6RzpLOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6fzpnOnc6fzqDOn86ZzpfOpM6ZzprOn86jIM6jzqXOnS/Oo86czp/OoyDOpM6lzqHOnc6RzpLOn86lIM6fzpnOnc6fzqDOn86ZzpXOmc6fIM6kzqXOoc6dzpHOks6fzqUtzpXOmM6VzpHOozxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTIwLTIyMDAyPGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly93d3cudGlybmF2b3N3aW5lcnkuZ3IvCgrOoM+Bz4zOtc60z4HOv8+CX3gwMDAxX86kzqPOmc6kzqPOmc6hzpnOk86Tzp/OoyDOp86hzpfOo86kzp/OoyDOkc69z4TOuc+Az4HPjM61zrTPgc6/z4JfeDAwMDFfzpXOpc6RzpPOk86VzpvOn86gzp/Opc6bzp/OoyDOkc6gzp/Oo86kzp/Om86fzqMgzpPPgc6xzrzOvM6xz4TOrc6xz4JfeDAwMDFfzprOkc6bzpzOoM6fzqXOoc6XzqMgzpHOoM6fzqPOpM6fzpvOn86jIM+Ezr/PhSDOmM+JzrzOrCDOpM6xzrzOr86xz4JfeDAwMDFfzp3Okc6azpHOoyDOlM6Rzp3Omc6XzpsgzpzOrc67zr/Pgl94MDAwMV/Ok86hzpXOoM6fzqMgzpPOlc6pzqHOk86Zzp/OoyDOnM6tzrvOv8+CX3gwMDAxX86czpHOnc6ZzprOkc6jIM6ZzqnOkc6dzp3Ol86jIM6czq3Ou86/z4JfeDAwMDFfzpzOoM6RzpvOkc6mzpHOoyDOlM6Zzp/Ok86Vzp3Ol86jPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_4b1b90191df7256823d852c48f438b22.setContent(i_frame_a809ad7ca6468ba57cbf3041b1a0ebbe);
+            
+        
+
+        marker_e32fbe9cd7d944ce46effaae6ab35eb6.bindPopup(popup_4b1b90191df7256823d852c48f438b22)
+        ;
+
+        
+    
+    
+            marker_e32fbe9cd7d944ce46effaae6ab35eb6.bindTooltip(
+                `<div>
+                     ΤΥΡΝΑΒΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_32183c7b9a910fedc1c70bef5b1014d5 = L.marker(
+                [39.2935508, 22.3841132],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_94ad0e44e477fce1c2cd6313b676d7e6 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_80e73fec7f124b2a87cd1be5e6f9fc94 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Ops6RzqHOo86RzpvOkTwvaDQ+CiAgICAgICAgPGRpdj48c3Ryb25nPs6VzqDOqc6dzqXOnM6ZzpE6PC9zdHJvbmc+IM6mzpHOoc6jzpHOm86pzp0gzpPOlzxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTEwMjU1NzI8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiBodHRwczovL2FzZmFyc2Fsb25naS5nci8KCs6gz4HPjM61zrTPgc6/z4I6IM6SzrHPg865zrvOuc66zq4gKM6czrHPhM6/z43Ou86xKSDOkc+Lz4bOsc69z4TOri48YnI+PC9kaXY+CiAgICA8L2Rpdj4KICAgIA==" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_94ad0e44e477fce1c2cd6313b676d7e6.setContent(i_frame_80e73fec7f124b2a87cd1be5e6f9fc94);
+            
+        
+
+        marker_32183c7b9a910fedc1c70bef5b1014d5.bindPopup(popup_94ad0e44e477fce1c2cd6313b676d7e6)
+        ;
+
+        
+    
+    
+            marker_32183c7b9a910fedc1c70bef5b1014d5.bindTooltip(
+                `<div>
+                     ΦΑΡΣΑΛΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_36b009b4be83b2948aff41288b8dfe36 = L.marker(
+                [40.1261577, 22.1567741],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_698fcaaa27dce34a632071b1ae14aab5 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_d6a953d87092dd3a7b858ef16af1de43 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Om86ZzpLOkc6UzpkgzpXOm86RzqPOo86fzp3Okc6jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIM6azqTOl86dzp/OpM6hzp/Ops6pzp0gzpvOmc6SzpHOlM6Zzp/OpSAizqbOkc6hzpzOlc6jIM6bzpnOks6RzpTOmc6fzqUgzp/Om86lzpzOoM6fzqUiLc6VzpjOlc6RzqM8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiAgzqDOoc6fzpXOlM6hzp/OoyA6ICDOp86xz4HOrM67zrHOvM+Azr/PgiDOpM62zq3Oss6/z4IgIM+Az4HPjs63zr0gzprPic69L869zr/PgiDOpM+DzrHOvc6/z43Pg86xz4IsPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_698fcaaa27dce34a632071b1ae14aab5.setContent(i_frame_d6a953d87092dd3a7b858ef16af1de43);
+            
+        
+
+        marker_36b009b4be83b2948aff41288b8dfe36.bindPopup(popup_698fcaaa27dce34a632071b1ae14aab5)
+        ;
+
+        
+    
+    
+            marker_36b009b4be83b2948aff41288b8dfe36.bindTooltip(
+                `<div>
+                     ΛΙΒΑΔΙ ΕΛΑΣΣΟΝΑΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5d580bf38b4d45a2159697d3bde3c23e = L.marker(
+                [39.72489249641203, 22.292157548806006],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_a8fc6d4fef2cb25c3b5c4cf45331f072 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_ead9d9dfba873fc5d3135b270ec9f947 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7OpM6lzqHOnc6RzpLOn86jPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOn86jIFRJUk5BVk9TIEZSVUlULc6VzpjOlc6RzqM8YnI+PHN0cm9uZz7OpM6XzpsuOjwvc3Ryb25nPiAyNDkyMCAyNTg0MiDOms65zr3Ot8+Ez4w6IDY5MzIgMzM4MjU2PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gaHR0cHM6Ly93d3cudGlybmF2b3NmcnVpdC5nci9pbmRleC5waHA/b3B0aW9uPWNvbV9jb250YWN0JnZpZXc9Y2F0ZWdvcnkmY2F0aWQ9MTImSXRlbWlkPTUzJmxhbmc9ZWwKCs6gz4HOv861zrTPgc6/z4I6IM6SzrHOs86zzq3Ou863z4IgzqfOsc67zr/Pjc67zrfPgjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_a8fc6d4fef2cb25c3b5c4cf45331f072.setContent(i_frame_ead9d9dfba873fc5d3135b270ec9f947);
+            
+        
+
+        marker_5d580bf38b4d45a2159697d3bde3c23e.bindPopup(popup_a8fc6d4fef2cb25c3b5c4cf45331f072)
+        ;
+
+        
+    
+    
+            marker_5d580bf38b4d45a2159697d3bde3c23e.bindTooltip(
+                `<div>
+                     ΤΥΡΝΑΒΟΣ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_378852b8e3ad8675e5e1af1e2b5396a2 = L.marker(
+                [39.8266777, 22.3080144],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_d88f7c251049d5abacf156c68b8e8719 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_529cf3e77d96edd4c5434f3d11d66cf8 = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Okc6hzpPOpc6hzp/OoM6fzqXOm86ZPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpLOn86lzqMgzpXOm86bzpHOoyDOoM6Rzp3Olc6bzpvOl86dzpnOn86jIM6RzpPOoc6fzqTOmc6azp/OoyDOms6kzpfOnc6fzqTOoc6fzqbOmc6azp/OoyDOo86lzp3Olc6kzpHOmc6hzpnOo86czp/OoyDOlc6azqTOoc6fzqbOlc6pzp0gzpLOn86VzpnOlM6pzp0gzpHOnc6RzqDOkc6hzpHOk86pzpPOl86jIC8gzqDOkc6nzqXOnc6jzpfOoyDOkc6TzpXOm86RzpnOkc6jIM6czp/Ooc6mzpfOoy3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjkzIDI0OCAyMDMwIDxicj48c3Ryb25nPs6gzpvOl86hzp/Ops6fzqHOmc6VzqM6PC9zdHJvbmc+IGh0dHBzOi8vd3d3LmZhY2Vib29rLmNvbS9wLyVDRSU5MiVDRSVCRiVFMSVCRiVBNiVDRiU4Mi0lQ0UlOTUlQ0UlQkIlQ0UlQkIlQ0UlQUMlQ0YlODItMTAwMDkwMjEzOTgwOTc3LwoKzqDPgc6/zrXOtM+Bzr/PgjogzpjOsc69zqzPg863z4IgzprOv8+Fz4TOr869zrHPgi02OTMgMjQ4IDIwMzAKCjxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_d88f7c251049d5abacf156c68b8e8719.setContent(i_frame_529cf3e77d96edd4c5434f3d11d66cf8);
+            
+        
+
+        marker_378852b8e3ad8675e5e1af1e2b5396a2.bindPopup(popup_d88f7c251049d5abacf156c68b8e8719)
+        ;
+
+        
+    
+    
+            marker_378852b8e3ad8675e5e1af1e2b5396a2.bindTooltip(
+                `<div>
+                     ΑΡΓΥΡΟΠΟΥΛΙ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fd8f859f2c2e340a93f4f477e4b07a42 = L.marker(
+                [39.889224376544576, 22.187119153776788],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_c0848bbc3410ca8854ddb693c0c97274 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_10c4fee30b9b7f94879f80b6a0f7cd9e = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Olc6bzpHOo86jzp/Onc6RPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpHOk86hzp/OpM6ZzprOn86jIM6jzqXOnc6VzqTOkc6ZzqHOmc6jzpzOnyDOk86Vzp3Olc6kzpnOms6XzqMgzpXOm86RzqPOo86fzp3Okc6jICJHRU5FTEFTUyItzpXOmM6VzpHOozxicj48c3Ryb25nPs6kzpfOmy46PC9zdHJvbmc+IDI0OTMwMjU2NTM8YnI+PHN0cm9uZz7OoM6bzpfOoc6fzqbOn86hzpnOlc6jOjwvc3Ryb25nPiBodHRwczovL2dlbmVsYXNzLmdyLwoKCgoKPGJyPjwvZGl2PgogICAgPC9kaXY+CiAgICA=" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_c0848bbc3410ca8854ddb693c0c97274.setContent(i_frame_10c4fee30b9b7f94879f80b6a0f7cd9e);
+            
+        
+
+        marker_fd8f859f2c2e340a93f4f477e4b07a42.bindPopup(popup_c0848bbc3410ca8854ddb693c0c97274)
+        ;
+
+        
+    
+    
+            marker_fd8f859f2c2e340a93f4f477e4b07a42.bindTooltip(
+                `<div>
+                     ΕΛΑΣΣΟΝΑ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6b82b35864966f39f03776be02107ba9 = L.marker(
+                [39.5572660253489, 22.53413795323297],
+                {
+}
+            ).addTo(map_5c83b158d92e0b825567495e59a90a3f);
+        
+    
+        var popup_12281f49e0d667ef5606c9efb9e49053 = L.popup({
+  "maxWidth": 500,
+});
+
+        
+            
+                var i_frame_80b8adcaf29ba0975c93048703e0523a = $(`<iframe src="data:text/html;charset=utf-8;base64,CiAgICAKICAgIDxkaXYgc3R5bGU9IgogICAgICAgIHdpZHRoOiAyODBweDsKICAgICAgICBtYXgtaGVpZ2h0OiA2MDBweDsKICAgICAgICBvdmVyZmxvdy15OiBhdXRvOwogICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmYzY2Q7CiAgICAgICAgY29sb3I6ICM4NTY0MDQ7CiAgICAgICAgcGFkZGluZzogMTBweDsKICAgICAgICBib3JkZXItcmFkaXVzOiA4cHg7CiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZWViYTsKICAgICI+CiAgICAgICAgPGg0IHN0eWxlPSJtYXJnaW4tdG9wOjA7Ij7Op86RzpvOms6XPC9oND4KICAgICAgICA8ZGl2PjxzdHJvbmc+zpXOoM6pzp3Opc6czpnOkTo8L3N0cm9uZz4gzpcgzpPOlyDOpM6pzp0gzqDOkc6ZzpTOmc6pzp0gzpzOkc6jIM6ZzprOlS3Olc6YzpXOkc6jPGJyPjxzdHJvbmc+zqTOl86bLjo8L3N0cm9uZz4gNjk0IDQ2NyAxODE5PGJyPjxzdHJvbmc+zqDOm86XzqHOn86mzp/Ooc6ZzpXOozo8L3N0cm9uZz4gIGh0dHBzOi8vd3d3LmFyZWxhbmQtbnV0cy5ncgoKzpPOtc+Oz4HOs865zr/PgiDOkS4gzqTPg865zr3Ov8+NzrvOt8+CIDY5NCA0NjcgMTgxOTxicj48L2Rpdj4KICAgIDwvZGl2PgogICAg" width="470" style="border:none !important;" height="450"></iframe>`)[0];
+                popup_12281f49e0d667ef5606c9efb9e49053.setContent(i_frame_80b8adcaf29ba0975c93048703e0523a);
+            
+        
+
+        marker_6b82b35864966f39f03776be02107ba9.bindPopup(popup_12281f49e0d667ef5606c9efb9e49053)
+        ;
+
+        
+    
+    
+            marker_6b82b35864966f39f03776be02107ba9.bindTooltip(
+                `<div>
+                     ΧΑΛΚΗ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
